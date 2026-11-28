@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bmu6uv0kpsr20"]
+
+[ext_resource type="Script" uid="uid://cvemjw5832myb" path="res://scripts/nodes/user_interface/menu_root.gd" id="1_hyk8p"]
+
+[node name="Main" type="Node" unique_id=1761967612]
+
+[node name="MainMenuRoot" type="Control" parent="." unique_id=382905432]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_hyk8p")
+metadata/_custom_type_script = "uid://cvemjw5832myb"
+
+[node name="PauseRoot" type="Control" parent="." unique_id=1612015306]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_hyk8p")
+metadata/_custom_type_script = "uid://cvemjw5832myb"
+
+[node name="DebugRoot" type="Control" parent="." unique_id=514200123]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_hyk8p")
+metadata/_custom_type_script = "uid://cvemjw5832myb"
