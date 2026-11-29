@@ -1,29 +1,51 @@
 [gd_scene format=3 uid="uid://bmu6uv0kpsr20"]
 
 [ext_resource type="Script" uid="uid://cvemjw5832myb" path="res://scripts/nodes/user_interface/menu_root.gd" id="1_hyk8p"]
+[ext_resource type="Script" uid="uid://cl7y6p2kvba0d" path="res://scenes/main/main.gd" id="1_iuonh"]
 
 [node name="Main" type="Node" unique_id=1761967612]
+script = ExtResource("1_iuonh")
+player_scene_uid = "uid://bcgwrrwrk08cb"
+level_scene_uid = "uid://d1koncoh6bfyh"
+
+[node name="LevelRoot" type="Node3D" parent="." unique_id=768745525]
+
+[node name="EntityRoot" type="Node3D" parent="." unique_id=32196465]
 
 [node name="MainMenuRoot" type="Control" parent="." unique_id=382905432]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_hyk8p")
 metadata/_custom_type_script = "uid://cvemjw5832myb"
 
+[node name="PlayButton" type="Button" parent="MainMenuRoot" unique_id=409321312]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Play Game"
+
 [node name="PauseRoot" type="Control" parent="." unique_id=1612015306]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_hyk8p")
 metadata/_custom_type_script = "uid://cvemjw5832myb"
 
 [node name="DebugRoot" type="Control" parent="." unique_id=514200123]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_hyk8p")
 metadata/_custom_type_script = "uid://cvemjw5832myb"
