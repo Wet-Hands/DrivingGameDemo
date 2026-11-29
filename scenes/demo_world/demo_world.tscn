@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d1koncoh6bfyh"]
+
+[ext_resource type="Script" uid="uid://bwaq5k5w7yach" path="res://scripts/nodes/level/level_3d.gd" id="1_d7qe6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d7qe6"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_gersw"]
+sky_material = SubResource("ProceduralSkyMaterial_d7qe6")
+
+[sub_resource type="Environment" id="Environment_h1cx5"]
+background_mode = 2
+sky = SubResource("Sky_gersw")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d7qe6"]
+albedo_color = Color(0.4509804, 0.43137255, 0.16470589, 1)
+
+[node name="DemoWorld" type="Node3D" unique_id=903084838]
+script = ExtResource("1_d7qe6")
+metadata/_custom_type_script = "uid://bwaq5k5w7yach"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=856982339]
+environment = SubResource("Environment_h1cx5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=727883790]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=2064706616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=938199439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.5)
+size = Vector3(50, 0.5, 50)
+material = SubResource("StandardMaterial3D_d7qe6")
