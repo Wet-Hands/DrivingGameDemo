@@ -25,8 +25,15 @@ const MS_TO_KMH := 3.6
 @onready var _message_label : Label = %MessageLabel
 
 
+@onready var _touch_controls : TouchControls = %TouchControls
+
+var _reset_hint := "R / Y to reset now"
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if _touch_controls.is_enabled():
+		_layout_for_touch()
 
 
 func _process(_delta : float) -> void:
@@ -41,7 +48,7 @@ func _process(_delta : float) -> void:
 
 	_flip_panel.visible = player.auto_reset_time_left >= 0.0
 	if _flip_panel.visible:
-		_flip_label.text = "Flipped! Resetting in %.1f s  (R / Y to reset now)" % player.auto_reset_time_left
+		_flip_label.text = "Flipped! Resetting in %.1f s  (%s)" % [player.auto_reset_time_left, _reset_hint]
 
 	_update_race(Ref.race)
 
@@ -69,6 +76,15 @@ func _update_race(race : RaceTrack) -> void:
 			if race.current_lap > 1 and race.lap_time < 3.0:
 				_show_message("Lap %s%s" % [RaceTrack.format_time(race.last_lap_time),
 					"  -  Best lap!" if race.new_best_lap else ""])
+
+
+## Keyboard hints don't apply on a phone, and the speedometer would sit under the Gas button.
+func _layout_for_touch() -> void:
+	_reset_hint = "tap Reset"
+	$HintPanel.hide()
+	var speed_panel : Control = $SpeedPanel
+	speed_panel.offset_top = -520.0
+	speed_panel.offset_bottom = -400.0
 
 
 func _show_message(text : String) -> void:

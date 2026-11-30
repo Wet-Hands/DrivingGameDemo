@@ -19,6 +19,8 @@ extends SpringArm3D
 @export var mouse_sensitivity : float = 0.005
 @export_range(-90.0, 0.0, 0.1, "radians_as_degrees") var min_vertical_angle : float = -PI / 2
 @export_range(0.0, 90.0, 0.1, "radians_as_degrees") var max_vertical_angle : float = PI / 4
+## Orbit speed when dragging a finger on empty screen (radians per canvas pixel).
+@export var touch_sensitivity : float = 0.006
 ## Right-stick look speed (radians per second at full deflection).
 @export var gamepad_look_speed := 2.5
 ## Starting pitch: slightly looking down at the car.
@@ -72,10 +74,15 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+	# Touchscreens also send fake (emulated) mouse events for every finger; ignore those,
+	# or steering with the on-screen stick would spin the camera too.
+	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED \
+			and event.device != InputEvent.DEVICE_ID_EMULATION:
 		var motion := event as InputEventMouseMotion
-		_yaw_offset = wrapf(_yaw_offset - motion.relative.x * mouse_sensitivity, -PI, PI)
-		_pitch = clampf(_pitch - motion.relative.y * mouse_sensitivity, min_vertical_angle, max_vertical_angle)
+		_orbit(motion.relative * mouse_sensitivity)
+	elif event is InputEventScreenDrag:
+		# Drags that start on an on-screen control are consumed there; the rest orbit.
+		_orbit((event as InputEventScreenDrag).relative * touch_sensitivity)
 	elif event.is_action_pressed("camera_zoom_in"):
 		_target_distance = clampf(_target_distance - zoom_step, min_distance, max_distance)
 	elif event.is_action_pressed("camera_zoom_out"):
@@ -111,6 +118,11 @@ func _physics_process(delta: float) -> void:
 #-----------------#
 # Private Methods #
 #-----------------#
+
+func _orbit(amount : Vector2) -> void:
+	_yaw_offset = wrapf(_yaw_offset - amount.x, -PI, PI)
+	_pitch = clampf(_pitch - amount.y, min_vertical_angle, max_vertical_angle)
+
 
 func _on_target_reset() -> void:
 	# The car is about to be set upright facing its flattened heading: swing straight behind it.

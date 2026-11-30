@@ -19,6 +19,20 @@ Unlike most of my recent Godot projects, this is not based on my work on the Lib
 
 The car also rights itself automatically after sitting flipped for 2.5 s (with an on-screen countdown).
 
+## Mobile (Android / iOS)
+
+On touchscreens an on-screen layout appears automatically (multi-touch, default theme look):
+a **stick** bottom-left (steer on X, rider lean on Y, analog), **Gas** and **Brake** bottom-right,
+and **Forces / Reset / Pause** top-right. Drag on empty screen to orbit the camera. The Android
+back button acts like Esc (back out of menus, pause while driving, quit from the main menu).
+
+Project setup for mobile: landscape (sensor) orientation, ETC2/ASTC texture compression enabled,
+Mobile renderer with automatic OpenGL fallback, SSAO switched off outside Forward+, safe-area
+insets for notches, and Fullscreen/VSync settings hidden on phones.
+
+To test the touch layout on desktop, tick `force_visible` on `Hud/TouchControls` and enable
+*Project Settings > Input Devices > Pointing > Emulate Touch From Mouse*.
+
 ## Game modes
 
 - **Race** - a 374 m dirt loop (`scenes/dirt_track/`): 3 laps through 8 ordered checkpoints, with whoops, a tabletop jump, a mud pit and a sand trap. Grass off the track is slow. Best lap, best race and a **ghost of your best lap** are saved to `user://race_records.cfg`; the ghost replays alongside you on later laps.
@@ -80,6 +94,7 @@ scenes/
 scripts/
   autoload/utility/     Ref (node references), Bus (global signals)
   nodes/atv/            RayCastWheel, WheelDust, RiderVisual
+  nodes/user_interface/touch/  TouchInput, TouchButton, TouchJoystick, TouchControls
   nodes/race/           Checkpoint, RaceTrack (laps, timing, records, ghost)
   resources/            SurfaceType
   nodes/debug/          DebugArrows3D

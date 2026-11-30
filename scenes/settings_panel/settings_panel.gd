@@ -27,6 +27,11 @@ func _ready() -> void:
 	_vsync_check.toggled.connect(_on_vsync_toggled)
 	_back_button.pressed.connect(back_pressed.emit)
 	visibility_changed.connect(_on_visibility_changed)
+
+	# Mobile apps are always fullscreen with the OS controlling vsync.
+	if OS.has_feature("mobile"):
+		for node_name in ["FullscreenLabel", "FullscreenCheck", "VSyncLabel", "VSyncCheck"]:
+			get_node("Margin/VBox/Grid/" + node_name).hide()
 	_sync_controls()
 
 #----------------#
@@ -38,6 +43,7 @@ static func apply_saved() -> void:
 	var config := ConfigFile.new()
 	if config.load(SETTINGS_PATH) != OK: return # No file yet: keep the project defaults.
 	_apply_volume(config.get_value("audio", "master_volume", 100.0))
+	if OS.has_feature("mobile"): return
 	_apply_fullscreen(config.get_value("video", "fullscreen", false))
 	_apply_vsync(config.get_value("video", "vsync", true))
 

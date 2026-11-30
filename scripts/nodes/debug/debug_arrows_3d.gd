@@ -35,6 +35,9 @@ var _arrows : Array[Dictionary] = []
 
 
 func _ready() -> void:
+	# Start hidden on phones: the on-screen Forces button turns them on.
+	if OS.has_feature("mobile"):
+		enabled = false
 	# Vertices are in world space, so detach from the parent's transform.
 	top_level = true
 	global_transform = Transform3D.IDENTITY

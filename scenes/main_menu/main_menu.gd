@@ -22,11 +22,20 @@ func _ready() -> void:
 	_quit_button.pressed.connect(get_tree().quit)
 	_settings_panel.back_pressed.connect(_show_main)
 
-	# Quitting isn't meaningful in a browser tab.
-	_quit_button.visible = OS.get_name() != "Web"
+	# No quitting from a browser tab; iOS apps must not quit themselves.
+	_quit_button.visible = OS.get_name() not in ["Web", "iOS"]
 
 	visibility_changed.connect(_on_visibility_changed)
 	_show_main()
+
+
+func _notification(what : int) -> void:
+	# Android back button: leave settings, or quit from the top-level menu as Android apps do.
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_visible_in_tree():
+		if _settings_panel.visible:
+			_show_main()
+		else:
+			get_tree().quit()
 
 
 func _unhandled_input(event : InputEvent) -> void:

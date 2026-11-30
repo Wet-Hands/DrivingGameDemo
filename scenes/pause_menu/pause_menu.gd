@@ -31,24 +31,38 @@ func _ready() -> void:
 	_quit_button.pressed.connect(get_tree().quit)
 	_settings_panel.back_pressed.connect(_show_pause)
 
-	_quit_button.visible = OS.get_name() != "Web"
+	# No quitting from a browser tab; iOS apps must not quit themselves.
+	_quit_button.visible = OS.get_name() not in ["Web", "iOS"]
+
+
+func _notification(what : int) -> void:
+	# Android back button / gesture (the app no longer quits on it: see quit_on_go_back).
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_handle_back()
 
 
 func _unhandled_input(event : InputEvent) -> void:
 	if !visible:
-		# Only pausable while actually driving, not from the main menu.
-		if event.is_action_pressed("pause") and is_instance_valid(Ref.player):
-			open()
+		if event.is_action_pressed("pause") and _handle_back():
 			get_viewport().set_input_as_handled()
 		return
 
-	# Esc / Start / B: back out of settings first, then resume.
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
-		if _settings_panel.visible:
-			_show_pause()
-		else:
-			close()
+		_handle_back()
 		get_viewport().set_input_as_handled()
+
+## Esc / Start / B / Android back: pause while driving, back out of settings, then resume.
+## Returns false when there was nothing to do (e.g. in the main menu).
+func _handle_back() -> bool:
+	if !visible:
+		# Only pausable while actually driving, not from the main menu.
+		if !is_instance_valid(Ref.player): return false
+		open()
+	elif _settings_panel.visible:
+		_show_pause()
+	else:
+		close()
+	return true
 
 #----------------#
 # Public Methods #
