@@ -3,28 +3,11 @@
 [ext_resource type="Script" uid="uid://cyjvwjv28p1h1" path="res://scenes/vehicle_controller/vehicle_controller_3d.gd" id="1_i2lpl"]
 [ext_resource type="Script" uid="uid://31h4fvk0m2pl" path="res://scripts/nodes/atv/raycast_wheel.gd" id="2_f8wbi"]
 [ext_resource type="Script" uid="uid://cbw88gje7e1l5" path="res://scenes/vehicle_controller/camera_spring_arm.gd" id="3_xumd3"]
-[ext_resource type="Script" path="res://scripts/nodes/debug/debug_arrows_3d.gd" id="4_debug"]
-[ext_resource type="Script" path="res://scripts/nodes/atv/rider_visual.gd" id="5_rider"]
+[ext_resource type="Script" uid="uid://cbgh5ysji3c5l" path="res://scripts/nodes/debug/debug_arrows_3d.gd" id="4_debug"]
 [ext_resource type="Resource" path="res://assets/surfaces/dirt.tres" id="6_dirt"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_body"]
 friction = 0.2
-
-[sub_resource type="StandardMaterial3D" id="Mat_rider_body"]
-albedo_color = Color(0.85, 0.35, 0.1, 1)
-
-[sub_resource type="CapsuleMesh" id="Mesh_rider_torso"]
-material = SubResource("Mat_rider_body")
-radius = 0.17
-height = 0.7
-
-[sub_resource type="StandardMaterial3D" id="Mat_rider_helmet"]
-albedo_color = Color(0.95, 0.95, 0.95, 1)
-
-[sub_resource type="SphereMesh" id="Mesh_rider_helmet"]
-material = SubResource("Mat_rider_helmet")
-radius = 0.15
-height = 0.3
 
 [sub_resource type="Curve" id="Curve_f8wbi"]
 _data = [Vector2(0, 0.8), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(0.85, 0.75), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -144,17 +127,5 @@ script = ExtResource("3_xumd3")
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=321126665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
 
-[node name="Rider" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.15)
-script = ExtResource("5_rider")
-
-[node name="Torso" type="MeshInstance3D" parent="Rider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-mesh = SubResource("Mesh_rider_torso")
-
-[node name="Helmet" type="MeshInstance3D" parent="Rider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, -0.03)
-mesh = SubResource("Mesh_rider_helmet")
-
-[node name="DebugArrows" type="MeshInstance3D" parent="."]
+[node name="DebugArrows" type="MeshInstance3D" parent="." unique_id=193622639]
 script = ExtResource("4_debug")
