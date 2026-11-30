@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://cyjvwjv28p1h1" path="res://scenes/vehicle_controller/vehicle_controller_3d.gd" id="1_i2lpl"]
 [ext_resource type="Script" uid="uid://31h4fvk0m2pl" path="res://scripts/nodes/atv/raycast_wheel.gd" id="2_f8wbi"]
 [ext_resource type="Script" uid="uid://cbw88gje7e1l5" path="res://scenes/vehicle_controller/camera_spring_arm.gd" id="3_xumd3"]
+[ext_resource type="Script" path="res://scripts/nodes/debug/debug_arrows_3d.gd" id="4_debug"]
 
 [sub_resource type="Curve" id="Curve_f8wbi"]
-_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.3, 0.90000004), 0.0, 0.0, 0, 0, Vector2(0.8, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.8), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(0.85, 0.75), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 4
 metadata/_snap_enabled = true
 
@@ -26,13 +27,27 @@ height = 0.15
 radial_segments = 8
 rings = 2
 
-[node name="ATVBody3D" type="RigidBody3D" unique_id=961404984 node_paths=PackedStringArray("wheels")]
+[node name="ATVBody3D" type="RigidBody3D" unique_id=961404984 node_paths=PackedStringArray("wheels", "debug_arrows")]
 mass = 30.0
 script = ExtResource("1_i2lpl")
 wheels = [NodePath("Wheel_FL"), NodePath("Wheel_BL"), NodePath("Wheel_FR"), NodePath("Wheel_BR")]
-acceleration = 800.0
-max_speed = 80.0
+acceleration = 120.0
+max_speed = 22.0
+max_reverse_speed = 7.0
 acceleration_curve = SubResource("Curve_f8wbi")
+brake_deceleration = 14.0
+rolling_resistance = 0.03
+engine_braking_deceleration = 2.5
+air_drag = 0.05
+tire_turn_speed = 4.0
+tire_max_turn_degrees = 35.0
+tire_max_turn_degrees_at_speed = 12.0
+center_of_mass_offset = Vector3(0, -0.45, 0)
+tire_grip = 1.2
+side_grip_multiplier = 1.3
+x_traction = 0.8
+roll_torque_reduction = 0.35
+debug_arrows = NodePath("DebugArrows")
 metadata/_custom_type_script = "uid://cb7kruiac8wc4"
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1103511578]
@@ -47,8 +62,9 @@ shape = SubResource("BoxShape3D_mcral")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49999997, 0, -0.7)
 enabled = false
 script = ExtResource("2_f8wbi")
-spring_strength = 4000.0
-spring_damping = 300.0
+spring_strength = 1000.0
+spring_damping = 80.0
+over_extension = 0.1
 metadata/_custom_type_script = "uid://31h4fvk0m2pl"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wheel_FL" unique_id=1864446220]
@@ -59,8 +75,9 @@ mesh = SubResource("CylinderMesh_mcral")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50000006, 0, 0.7)
 enabled = false
 script = ExtResource("2_f8wbi")
-spring_strength = 4000.0
-spring_damping = 300.0
+spring_strength = 1000.0
+spring_damping = 80.0
+over_extension = 0.1
 is_motor = true
 metadata/_custom_type_script = "uid://31h4fvk0m2pl"
 
@@ -72,8 +89,9 @@ mesh = SubResource("CylinderMesh_mcral")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50000006, 0, -0.7)
 enabled = false
 script = ExtResource("2_f8wbi")
-spring_strength = 4000.0
-spring_damping = 300.0
+spring_strength = 1000.0
+spring_damping = 80.0
+over_extension = 0.1
 metadata/_custom_type_script = "uid://31h4fvk0m2pl"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wheel_FR" unique_id=1906208900]
@@ -84,8 +102,9 @@ mesh = SubResource("CylinderMesh_mcral")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49999997, 0, 0.7)
 enabled = false
 script = ExtResource("2_f8wbi")
-spring_strength = 4000.0
-spring_damping = 300.0
+spring_strength = 1000.0
+spring_damping = 80.0
+over_extension = 0.1
 is_motor = true
 metadata/_custom_type_script = "uid://31h4fvk0m2pl"
 
@@ -100,3 +119,6 @@ script = ExtResource("3_xumd3")
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=321126665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="DebugArrows" type="MeshInstance3D" parent="."]
+script = ExtResource("4_debug")

@@ -57,6 +57,17 @@ extends ATVBody3D
 ## 1 = tire forces act at CoM height (no roll or pitch from cornering or throttle).
 @export_range(0.0, 1.0) var roll_torque_reduction := 0.0
 
+@export_group("Debug")
+## Optional arrow drawer for visualizing forces. Toggle in game with the toggle_debug_arrows action (F3).
+@export var debug_arrows : DebugArrows3D
+const DEBUG_SUSPENSION_COLOR := Color(0.2, 1.0, 0.3)   # green: spring/damper push from the ground
+const DEBUG_LONG_COLOR := Color(0.2, 0.55, 1.0)        # blue: drive / brake / rolling resistance
+const DEBUG_SIDE_COLOR := Color(1.0, 0.25, 0.25)       # red: cornering grip
+const DEBUG_SLIDING_COLOR := Color(1.0, 0.85, 0.1)     # yellow: tire force at the grip limit (sliding)
+const DEBUG_DRAG_COLOR := Color(0.75, 0.35, 1.0)       # purple: air drag
+const DEBUG_GRAVITY_COLOR := Color(0.1, 0.1, 0.1)      # black: weight, drawn from the center of mass
+const DEBUG_VELOCITY_COLOR := Color(1.0, 1.0, 1.0)     # white: velocity (m/s, not a force)
+
 var motor_input := 0.0
 var _motor_wheel_count := 1
 
@@ -83,6 +94,12 @@ func _physics_process(delta: float) -> void:
 		var wheel_load := _handle_wheel_suspension(wheel)
 		_handle_tire_forces(wheel, wheel_load, forward_speed, delta)
 
+	if _is_debug_drawing():
+		var com := to_global(center_of_mass)
+		debug_arrows.add_force(com, get_gravity() * mass, DEBUG_GRAVITY_COLOR)
+		debug_arrows.add_velocity(com, linear_velocity, DEBUG_VELOCITY_COLOR)
+		debug_arrows.flush()
+
 #-----------------#
 # Private Methods #
 #-----------------#
@@ -101,7 +118,14 @@ func _basic_steering_rotation(delta : float, forward_speed : float) -> void:
 
 func _apply_air_drag() -> void:
 	# Drag grows with speed squared, which is what keeps cars from coasting forever at high speed.
-	apply_central_force(-linear_velocity * linear_velocity.length() * air_drag)
+	var drag_force := -linear_velocity * linear_velocity.length() * air_drag
+	apply_central_force(drag_force)
+	if _is_debug_drawing():
+		debug_arrows.add_force(to_global(center_of_mass), drag_force, DEBUG_DRAG_COLOR)
+
+
+func _is_debug_drawing() -> bool:
+	return debug_arrows != null and debug_arrows.enabled
 
 
 func _get_point_velocity(point : Vector3) -> Vector3:
@@ -143,6 +167,8 @@ func _handle_wheel_suspension(raycast : RayCastWheel) -> float:
 
 	# Improves Stability
 	apply_force(force_vector, raycast.wheel_mesh.global_position - global_position)
+	if _is_debug_drawing():
+		debug_arrows.add_force(contact, force_vector, DEBUG_SUSPENSION_COLOR)
 	return suspension_force
 
 
@@ -195,6 +221,7 @@ func _handle_tire_forces(raycast : RayCastWheel, wheel_load : float, forward_spe
 	# Past it the tire slides, which is what keeps real cars from flipping.
 	var max_long := tire_grip * wheel_load
 	var max_side := max_long * side_grip_multiplier
+	var requested_force := Vector2(long_force, side_force)
 
 	if prioritize_cornering_grip:
 		# Cornering takes what it needs first; drive/brake get whatever grip is left.
@@ -211,3 +238,11 @@ func _handle_tire_forces(raycast : RayCastWheel, wheel_load : float, forward_spe
 
 	var force := forward_direction * long_force + side_direction * side_force
 	apply_force(force, _get_force_position(wheel_position))
+
+	if _is_debug_drawing():
+		# The grip limit cut the force down: this tire is sliding.
+		var is_sliding := requested_force.length() > Vector2(long_force, side_force).length() + 0.01
+		debug_arrows.add_force(wheel_position, forward_direction * long_force,
+			DEBUG_SLIDING_COLOR if is_sliding else DEBUG_LONG_COLOR)
+		debug_arrows.add_force(wheel_position, side_direction * side_force,
+			DEBUG_SLIDING_COLOR if is_sliding else DEBUG_SIDE_COLOR)
