@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cvemjw5832myb" path="res://scripts/nodes/user_interface/menu_root.gd" id="1_hyk8p"]
 [ext_resource type="Script" uid="uid://cl7y6p2kvba0d" path="res://scenes/main/main.gd" id="1_iuonh"]
+[ext_resource type="PackedScene" path="res://scenes/main_menu/main_menu.tscn" id="2_menu"]
 
 [node name="Main" type="Node" unique_id=1761967612]
 script = ExtResource("1_iuonh")
@@ -22,11 +23,8 @@ grow_vertical = 2
 script = ExtResource("1_hyk8p")
 metadata/_custom_type_script = "uid://cvemjw5832myb"
 
-[node name="PlayButton" type="Button" parent="MainMenuRoot" unique_id=409321312]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Play Game"
+[node name="MainMenu" parent="MainMenuRoot" instance=ExtResource("2_menu")]
+layout_mode = 1
 
 [node name="PauseRoot" type="Control" parent="." unique_id=1612015306]
 layout_mode = 3
