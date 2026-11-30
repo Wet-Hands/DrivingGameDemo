@@ -1,0 +1,75 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  # Must match the editor version the project is made with (see config/features in project.godot).
+  # Use the release name from https://github.com/godotengine/godot-builds/releases, e.g. "4.7-stable" or "4.8-beta1".
+  GODOT_VERSION: 4.7-stable
+  PROJECT_NAME: DrivingGameDemo
+
+jobs:
+  export:
+    name: Export ${{ matrix.preset }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: Windows Desktop
+            artifact: windows
+            file: DrivingGameDemo.exe
+          - preset: Linux
+            artifact: linux
+            file: DrivingGameDemo.x86_64
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot and export templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}
+
+      - name: Download Godot and export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}"
+          mkdir -p ~/godot
+          curl -fsSL -o /tmp/godot.zip "${base}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}_linux.x86_64 ~/godot/godot
+
+          # Templates go in a folder named like "4.7.stable".
+          templates_dir=~/.local/share/godot/export_templates/${GODOT_VERSION/-/.}
+          mkdir -p "$templates_dir"
+          curl -fsSL -o /tmp/templates.tpz "${base}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          unzip -q /tmp/templates.tpz -d /tmp/templates
+          mv /tmp/templates/templates/* "$templates_dir"
+
+      - name: Import project
+        # Builds the .godot/ import cache, which is not committed.
+        run: ~/godot/godot --headless --import --path .
+
+      - name: Export
+        run: |
+          mkdir -p build/${{ matrix.artifact }}
+          ~/godot/godot --headless --path . \
+            --export-release "${{ matrix.preset }}" "build/${{ matrix.artifact }}/${{ matrix.file }}"
+          ls -la build/${{ matrix.artifact }}
+          # Godot can exit 0 even when an export fails, so check the file exists.
+          test -f "build/${{ matrix.artifact }}/${{ matrix.file }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PROJECT_NAME }}-${{ matrix.artifact }}
+          path: build/${{ matrix.artifact }}
+          if-no-files-found: error
