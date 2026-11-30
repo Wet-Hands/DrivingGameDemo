@@ -45,6 +45,12 @@ extends ATVBody3D
 ## Tire friction coefficient (mu). Each tire's total force is capped at mu x its load.
 ## ~1.0 is a road tire, ~0.7 a wet road, ~0.3 snow.
 @export var tire_grip := 1.0
+## Multiplies tire_grip for sideways (cornering) force only. > 1 = grippier, more arcade turning.
+@export var side_grip_multiplier := 1.2
+## When on, cornering grip is reserved first and drive/brake force only gets the leftover budget
+## (like traction control + ABS). Stops throttle or brakes from breaking the rear end loose.
+## When off, all forces are scaled down together, so wheelspin kills cornering grip (drifty).
+@export var prioritize_cornering_grip := true
 ## How much of the sideslip to cancel each physics step (1.0 = all of it, instantly).
 @export_range(0.0, 1.0) var x_traction := 0.6
 ## 0 = tire forces act at the wheel (realistic body roll and pitch).
@@ -184,10 +190,24 @@ func _handle_tire_forces(raycast : RayCastWheel, wheel_load : float, forward_spe
 	# Force to cancel this wheel's share of the sideslip: F = m * dV / dt
 	var side_force := -side_velocity * x_traction * wheel_mass / delta
 
-	# --- Friction circle ---
-	# A tire has one grip budget (mu x load) shared between braking/driving and cornering.
+	# --- Friction ellipse ---
+	# A tire has one grip budget shared between braking/driving and cornering.
 	# Past it the tire slides, which is what keeps real cars from flipping.
-	var tire_force := Vector2(long_force, side_force).limit_length(tire_grip * wheel_load)
+	var max_long := tire_grip * wheel_load
+	var max_side := max_long * side_grip_multiplier
 
-	var force := forward_direction * tire_force.x + side_direction * tire_force.y
+	if prioritize_cornering_grip:
+		# Cornering takes what it needs first; drive/brake get whatever grip is left.
+		side_force = clampf(side_force, -max_side, max_side)
+		var side_usage := side_force / max_side if max_side > 0.0 else 1.0
+		var long_budget := max_long * sqrt(maxf(1.0 - side_usage * side_usage, 0.0))
+		long_force = clampf(long_force, -long_budget, long_budget)
+	else:
+		# Scale both together so the combined force stays on the ellipse.
+		var usage := Vector2(long_force / max_long, side_force / max_side).length()
+		if usage > 1.0:
+			long_force /= usage
+			side_force /= usage
+
+	var force := forward_direction * long_force + side_direction * side_force
 	apply_force(force, _get_force_position(wheel_position))
