@@ -152,7 +152,9 @@ billboard = 2
 outline_modulate = Color(0.08, 0.08, 0.1, 1)
 text = "W/S  throttle / brake
 A/D  steer
-F3  force arrows"
+R  reset    Esc  pause
+F3  force arrows
+Gamepad supported"
 font_size = 64
 outline_size = 16
 

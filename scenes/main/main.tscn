@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://scenes/main_menu/main_menu.tscn" id="2_menu"]
 [ext_resource type="PackedScene" uid="uid://bcgwrrwrk08cb" path="res://scenes/vehicle_controller/vehicle_controller_3d.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/proving_grounds/proving_grounds.tscn" id="4_level"]
+[ext_resource type="PackedScene" path="res://scenes/hud/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu/pause_menu.tscn" id="6_pause"]
 
 [node name="Main" type="Node" unique_id=1761967612]
 script = ExtResource("1_iuonh")
@@ -14,6 +16,20 @@ level_scene = ExtResource("4_level")
 [node name="LevelRoot" type="Node3D" parent="." unique_id=768745525]
 
 [node name="EntityRoot" type="Node3D" parent="." unique_id=32196465]
+
+[node name="HUDRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hyk8p")
+metadata/_custom_type_script = "uid://cvemjw5832myb"
+
+[node name="Hud" parent="HUDRoot" instance=ExtResource("5_hud")]
+layout_mode = 1
 
 [node name="MainMenuRoot" type="Control" parent="." unique_id=382905432]
 layout_mode = 3
@@ -38,6 +54,9 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_hyk8p")
 metadata/_custom_type_script = "uid://cvemjw5832myb"
+
+[node name="PauseMenu" parent="PauseRoot" instance=ExtResource("6_pause")]
+layout_mode = 1
 
 [node name="DebugRoot" type="Control" parent="." unique_id=514200123]
 layout_mode = 3
