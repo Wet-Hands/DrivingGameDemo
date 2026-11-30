@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SurfaceType" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/surface_type.gd" id="1_6227x"]
+
+[resource]
+script = ExtResource("1_6227x")
+display_name = "Mud"
+grip_multiplier = 0.55
+rolling_resistance_multiplier = 6.0
+dust_color = Color(0.3, 0.22, 0.14, 0.9)
+dust_amount = 1.0

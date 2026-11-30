@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SurfaceType" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/surface_type.gd" id="1_yp2xg"]
+
+[resource]
+script = ExtResource("1_yp2xg")
+display_name = "Grass"
+grip_multiplier = 0.8
+rolling_resistance_multiplier = 1.6
+dust_color = Color(0.45, 0.55, 0.3, 0.5)
+dust_amount = 0.2

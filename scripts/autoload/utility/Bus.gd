@@ -10,7 +10,9 @@ extends Node
 
 @warning_ignore_start("unused_signal")
 
-## MainMenu -> Main: start driving.
-signal on_play_button_pressed
+## MainMenu -> Main: start driving. mode is &"race" or &"free_roam".
+signal on_play_button_pressed(mode : StringName)
+## PauseMenu -> Main: reload the current level from scratch.
+signal on_restart_requested
 ## PauseMenu -> Main: leave the level and return to the main menu.
 signal on_main_menu_requested

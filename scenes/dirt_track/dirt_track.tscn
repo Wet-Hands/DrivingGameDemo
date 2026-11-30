@@ -1,0 +1,356 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/nodes/level/level_3d.gd" id="1_upfgw"]
+[ext_resource type="Resource" path="res://assets/surfaces/grass.tres" id="2_mxk8j"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Green/texture_01.png" id="3_7u0rq"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Light/texture_01.png" id="4_y3th7"]
+[ext_resource type="Resource" path="res://assets/surfaces/dirt.tres" id="5_i74ke"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Orange/texture_09.png" id="6_wveed"]
+[ext_resource type="Resource" path="res://assets/surfaces/mud.tres" id="7_ojwnb"]
+[ext_resource type="Resource" path="res://assets/surfaces/sand.tres" id="8_yoiid"]
+[ext_resource type="Script" path="res://scripts/nodes/race/race_track.gd" id="9_vl01e"]
+[ext_resource type="Script" path="res://scripts/nodes/race/checkpoint.gd" id="10_6l0n2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_3cg7y"]
+sky_horizon_color = Color(0.66, 0.67, 0.69, 1)
+ground_horizon_color = Color(0.66, 0.67, 0.69, 1)
+
+[sub_resource type="Sky" id="Sky_p3y4l"]
+sky_material = SubResource("ProceduralSkyMaterial_3cg7y")
+
+[sub_resource type="Environment" id="Environment_1y71u"]
+background_mode = 2
+sky = SubResource("Sky_p3y4l")
+tonemap_mode = 2
+ssao_enabled = true
+
+[sub_resource type="Curve3D" id="Curve3D_44pqi"]
+closed = true
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(1.6666666, 0, 14.666667, -1.6666666, 0, -14.666667, 0, 0, 25, -3, 0, 14.5, 3, 0, -14.5, 0, 0, -30, -9.166667, 0, 7, 9.166667, 0, -7, 18, 0, -62, -11.166667, 0, -2, 11.166667, 0, 2, 55, 0, -72, -3.8333333, 0, -9.5, 3.8333333, 0, 9.5, 85, 0, -50, 5.5, 0, -8.333333, -5.5, 0, 8.333333, 78, 0, -15, 2.6666667, 0, -7.8333335, -2.6666667, 0, 7.8333335, 52, 0, 0, 1.6666666, 0, -9.666667, -1.6666666, 0, 9.666667, 62, 0, 32, 8.666667, 0, -4.3333335, -8.666667, 0, 4.3333335, 42, 0, 58, 7, 0, 5.5, -7, 0, -5.5, 10, 0, 58),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jn0gn"]
+albedo_color = Color(0.8, 0.9, 0.75, 1)
+albedo_texture = ExtResource("3_7u0rq")
+uv1_scale = Vector3(0.125, 0.125, 0.125)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vx4uo"]
+albedo_texture = ExtResource("4_y3th7")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n8xek"]
+albedo_color = Color(0.72, 0.52, 0.34, 1)
+albedo_texture = ExtResource("4_y3th7")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rw0tp"]
+albedo_texture = ExtResource("6_wveed")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p54ei"]
+albedo_color = Color(0.38, 0.27, 0.16, 1)
+albedo_texture = ExtResource("4_y3th7")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ngeb2"]
+albedo_color = Color(0.95, 0.85, 0.6, 1)
+albedo_texture = ExtResource("4_y3th7")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[node name="DirtTrack" type="Node3D" unique_id=1253227735 node_paths=PackedStringArray("spawn_point")]
+script = ExtResource("1_upfgw")
+spawn_point = NodePath("SpawnPoint")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1856601293]
+environment = SubResource("Environment_1y71u")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=435895358]
+transform = Transform3D(-0.8660254, 0.38302228, -0.32139385, 0, 0.64278764, 0.76604444, 0.50000006, 0.66341394, -0.5566704, 0, 20, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1930148319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="TrackPath" type="Path3D" parent="Geometry" unique_id=1729392827]
+curve = SubResource("Curve3D_44pqi")
+
+[node name="Ground" type="CSGCombiner3D" parent="Geometry" unique_id=1898303839]
+use_collision = true
+metadata/surface = ExtResource("2_mxk8j")
+
+[node name="Floor" type="CSGBox3D" parent="Geometry/Ground" unique_id=1606680624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -1, -5)
+size = Vector3(200, 2, 220)
+material = SubResource("StandardMaterial3D_jn0gn")
+
+[node name="WallNorth" type="CSGBox3D" parent="Geometry/Ground" unique_id=582430537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1.5, -116)
+size = Vector3(204, 3, 2)
+material = SubResource("StandardMaterial3D_vx4uo")
+
+[node name="WallSouth" type="CSGBox3D" parent="Geometry/Ground" unique_id=226012863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 1.5, 106)
+size = Vector3(204, 3, 2)
+material = SubResource("StandardMaterial3D_vx4uo")
+
+[node name="WallWest" type="CSGBox3D" parent="Geometry/Ground" unique_id=827890246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, 1.5, -5)
+size = Vector3(2, 3, 220)
+material = SubResource("StandardMaterial3D_vx4uo")
+
+[node name="WallEast" type="CSGBox3D" parent="Geometry/Ground" unique_id=1034226795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141, 1.5, -5)
+size = Vector3(2, 3, 220)
+material = SubResource("StandardMaterial3D_vx4uo")
+
+[node name="Track" type="CSGCombiner3D" parent="Geometry" unique_id=383574048]
+use_collision = true
+metadata/surface = ExtResource("5_i74ke")
+
+[node name="Ribbon" type="CSGPolygon3D" parent="Geometry/Track" unique_id=969720281]
+polygon = PackedVector2Array(-6, -0.5, -6, 0.15, 6, 0.15, 6, -0.5)
+mode = 2
+path_node = NodePath("../../TrackPath")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = true
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = true
+material = SubResource("StandardMaterial3D_n8xek")
+
+[node name="Whoop0" type="CSGCylinder3D" parent="Geometry/Track" unique_id=834681394]
+transform = Transform3D(-0.007163969, 0.99997437, 0, 0, 0, -1.0000001, -0.99997437, -0.007163969, 0, -1.7781771, 0.15, -4.9344482)
+radius = 0.22
+height = 12.0
+sides = 12
+material = SubResource("StandardMaterial3D_n8xek")
+
+[node name="Whoop1" type="CSGCylinder3D" parent="Geometry/Track" unique_id=166837479]
+transform = Transform3D(0.0021122023, 0.9999978, 0, 0, 0, -1, -0.9999978, 0.0021122023, 0, -1.7837589, 0.15, -7.1344323)
+radius = 0.22
+height = 12.0
+sides = 12
+material = SubResource("StandardMaterial3D_n8xek")
+
+[node name="Whoop2" type="CSGCylinder3D" parent="Geometry/Track" unique_id=163288610]
+transform = Transform3D(0.01211354, 0.9999266, 0, 0, 0, -1, -0.9999266, 0.01211354, 0, -1.7682513, 0.15, -9.334366)
+radius = 0.22
+height = 12.0
+sides = 12
+material = SubResource("StandardMaterial3D_n8xek")
+
+[node name="Whoop3" type="CSGCylinder3D" parent="Geometry/Track" unique_id=1182796384]
+transform = Transform3D(0.022993471, 0.99973565, 0, 0, 0, -1.0000001, -0.99973565, 0.022993471, 0, -1.7298847, 0.15, -11.534012)
+radius = 0.22
+height = 12.0
+sides = 12
+material = SubResource("StandardMaterial3D_n8xek")
+
+[node name="Whoop4" type="CSGCylinder3D" parent="Geometry/Track" unique_id=1285344742]
+transform = Transform3D(0.034949366, 0.9993891, 0, 0, 0, -1, -0.9993891, 0.034949366, 0, -1.6663781, 0.15, -13.733082)
+radius = 0.22
+height = 12.0
+sides = 12
+material = SubResource("StandardMaterial3D_n8xek")
+
+[node name="Whoop5" type="CSGCylinder3D" parent="Geometry/Track" unique_id=1542209104]
+transform = Transform3D(0.048226498, 0.99883646, 0, 0, 0, -1.0000001, -0.99883646, 0.048226498, 0, -1.5751038, 0.15, -15.931169)
+radius = 0.22
+height = 12.0
+sides = 12
+material = SubResource("StandardMaterial3D_n8xek")
+
+[node name="Whoop6" type="CSGCylinder3D" parent="Geometry/Track" unique_id=890159383]
+transform = Transform3D(0.06313723, 0.99800485, 0, 0, 0, -1, -0.99800485, 0.06313723, 0, -1.4529356, 0.15, -18.12775)
+radius = 0.22
+height = 12.0
+sides = 12
+material = SubResource("StandardMaterial3D_n8xek")
+
+[node name="Whoop7" type="CSGCylinder3D" parent="Geometry/Track" unique_id=1303496143]
+transform = Transform3D(0.08010331, 0.9967866, 0, 0, 0, -1, -0.9967866, 0.08010331, 0, -1.2958483, 0.15, -20.32211)
+radius = 0.22
+height = 12.0
+sides = 12
+material = SubResource("StandardMaterial3D_n8xek")
+
+[node name="Tabletop" type="CSGPolygon3D" parent="Geometry/Track" unique_id=965000875]
+transform = Transform3D(0.9114552, 0, 0.41139936, 0, 1, 0, -0.41139936, 0, 0.9114552, 29.341377, 0.15, -61.69405)
+polygon = PackedVector2Array(0, 0, 7, 1, 11, 1, 32, 0)
+depth = 12.0
+material = SubResource("StandardMaterial3D_rw0tp")
+
+[node name="MudPit" type="CSGCombiner3D" parent="Geometry" unique_id=426076603]
+use_collision = true
+metadata/surface = ExtResource("7_ojwnb")
+
+[node name="Mud0" type="CSGBox3D" parent="Geometry/MudPit" unique_id=214492853]
+transform = Transform3D(-0.5692055, 0, -0.8221953, 0, 1, 0, 0.8221953, 0, -0.5692055, 71.83712, 0.18, -64.45773)
+size = Vector3(11.6, 0.06, 5.6)
+material = SubResource("StandardMaterial3D_p54ei")
+
+[node name="Mud1" type="CSGBox3D" parent="Geometry/MudPit" unique_id=1112870167]
+transform = Transform3D(-0.642619, 0, -0.766186, 0, 1, 0, 0.766186, 0, -0.642619, 75.81337, 0.18, -61.42925)
+size = Vector3(11.6, 0.06, 5.6)
+material = SubResource("StandardMaterial3D_p54ei")
+
+[node name="Mud2" type="CSGBox3D" parent="Geometry/MudPit" unique_id=1844420824]
+transform = Transform3D(-0.7222782, 0, -0.6916027, 0, 1, 0, 0.6916027, 0, -0.7222782, 79.46871, 0.18, -58.02132)
+size = Vector3(11.6, 0.06, 5.6)
+material = SubResource("StandardMaterial3D_p54ei")
+
+[node name="Mud3" type="CSGBox3D" parent="Geometry/MudPit" unique_id=1617563773]
+transform = Transform3D(-0.81714344, 0, -0.5764344, 0, 1, 0, 0.5764344, 0, -0.81714344, 82.66335, 0.18, -54.181)
+size = Vector3(11.6, 0.06, 5.6)
+material = SubResource("StandardMaterial3D_p54ei")
+
+[node name="SandTrap" type="CSGCombiner3D" parent="Geometry" unique_id=126388813]
+use_collision = true
+metadata/surface = ExtResource("8_yoiid")
+
+[node name="Sand0" type="CSGBox3D" parent="Geometry/SandTrap" unique_id=331053222]
+transform = Transform3D(-0.76820374, 0, 0.64020544, 0, 1, 0, -0.64020544, 0, -0.76820374, 53.63003, 0.18, 48.23305)
+size = Vector3(11.6, 0.06, 5.6)
+material = SubResource("StandardMaterial3D_ngeb2")
+
+[node name="Sand1" type="CSGBox3D" parent="Geometry/SandTrap" unique_id=57856338]
+transform = Transform3D(-0.6978194, 0, 0.71627384, 0, 1, 0, -0.71627384, 0, -0.6978194, 50.238518, 0.18, 51.903812)
+size = Vector3(11.6, 0.06, 5.6)
+material = SubResource("StandardMaterial3D_ngeb2")
+
+[node name="Sand2" type="CSGBox3D" parent="Geometry/SandTrap" unique_id=1022720000]
+transform = Transform3D(-0.60525113, 0, 0.79603463, 0, 1, 0, -0.79603463, 0, -0.60525113, 46.461277, 0.18, 55.175133)
+size = Vector3(11.6, 0.06, 5.6)
+material = SubResource("StandardMaterial3D_ngeb2")
+
+[node name="Sand3" type="CSGBox3D" parent="Geometry/SandTrap" unique_id=2013255401]
+transform = Transform3D(-0.4585901, 0, 0.888648, 0, 1, 0, -0.888648, 0, -0.4585901, 42.256184, 0.18, 57.868618)
+size = Vector3(11.6, 0.06, 5.6)
+material = SubResource("StandardMaterial3D_ngeb2")
+
+[node name="Sand4" type="CSGBox3D" parent="Geometry/SandTrap" unique_id=455364362]
+transform = Transform3D(-0.29756212, 0, 0.9547025, 0, 1, 0, -0.9547025, 0, -0.29756212, 37.62223, 0.18, 59.72975)
+size = Vector3(11.6, 0.06, 5.6)
+material = SubResource("StandardMaterial3D_ngeb2")
+
+[node name="Sand5" type="CSGBox3D" parent="Geometry/SandTrap" unique_id=428117841]
+transform = Transform3D(-0.1815052, 0, 0.98339, 0, 1, 0, -0.98339, 0, -0.1815052, 32.768467, 0.18, 60.917583)
+size = Vector3(11.6, 0.06, 5.6)
+material = SubResource("StandardMaterial3D_ngeb2")
+
+[node name="Sand6" type="CSGBox3D" parent="Geometry/SandTrap" unique_id=688557386]
+transform = Transform3D(-0.07696556, 0, 0.9970337, 0, 1, 0, -0.9970337, 0, -0.07696556, 27.812708, 0.18, 61.563286)
+size = Vector3(11.6, 0.06, 5.6)
+material = SubResource("StandardMaterial3D_ngeb2")
+
+[node name="WhoopsLabel" type="Label3D" parent="Geometry" unique_id=458277510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.215885, 4, -6.9232655)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "WHOOPS"
+font_size = 120
+outline_size = 30
+
+[node name="JumpLabel" type="Label3D" parent="Geometry" unique_id=1053597527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.575577, 4, -58.959682)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "JUMP"
+font_size = 120
+outline_size = 30
+
+[node name="MudLabel" type="Label3D" parent="Geometry" unique_id=726978455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.367805, 4, -57.295815)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "MUD"
+font_size = 120
+outline_size = 30
+
+[node name="SandLabel" type="Label3D" parent="Geometry" unique_id=103546927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.976826, 4, 42.15538)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "SAND"
+font_size = 120
+outline_size = 30
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=627989387]
+transform = Transform3D(0.9978503, 0, 0.06553447, 0, 1, 0, -0.06553447, 0, 0.9978503, -1.1385634, -0.4, 12.051143)
+
+[node name="RaceTrack" type="Node3D" parent="." unique_id=2034199282 node_paths=PackedStringArray("checkpoints")]
+script = ExtResource("9_vl01e")
+checkpoints = [NodePath("Checkpoint0"), NodePath("Checkpoint1"), NodePath("Checkpoint2"), NodePath("Checkpoint3"), NodePath("Checkpoint4"), NodePath("Checkpoint5"), NodePath("Checkpoint6"), NodePath("Checkpoint7")]
+track_id = "dirt_track"
+
+[node name="Checkpoint0" type="Area3D" parent="RaceTrack" unique_id=2035092271]
+transform = Transform3D(0.9996575, 0, 0.026169805, 0, 1, 0, -0.026169805, 0, 0.9996575, -1.6937084, -0.85, 0.06476173)
+script = ExtResource("10_6l0n2")
+
+[node name="Checkpoint1" type="Area3D" parent="RaceTrack" unique_id=972785650]
+transform = Transform3D(0.8743316, 0, -0.485329, 0, 1, 0, 0.485329, 0, 0.8743316, 6.5830755, -0.85, -48.62502)
+script = ExtResource("10_6l0n2")
+
+[node name="Checkpoint2" type="Area3D" parent="RaceTrack" unique_id=188187975]
+transform = Transform3D(-0.10517228, 0, -0.994454, 0, 1, 0, 0.994454, 0, -0.10517228, 53.098984, -0.85, -72.26835)
+script = ExtResource("10_6l0n2")
+
+[node name="Checkpoint3" type="Area3D" parent="RaceTrack" unique_id=1826336803]
+transform = Transform3D(-0.9928099, 0, -0.11970178, 0, 1, 0, 0.11970178, 0, -0.9928099, 86.11469, -0.85, -45.44814)
+script = ExtResource("10_6l0n2")
+
+[node name="Checkpoint4" type="Area3D" parent="RaceTrack" unique_id=55682229]
+transform = Transform3D(-0.3074837, 0, 0.95155334, 0, 1, 0, -0.95155334, 0, -0.3074837, 62.37775, -0.85, -6.8159018)
+script = ExtResource("10_6l0n2")
+
+[node name="Checkpoint5" type="Area3D" parent="RaceTrack" unique_id=838025104]
+transform = Transform3D(-0.9483822, 0, -0.31712967, 0, 1, 0, 0.31712967, 0, -0.9483822, 61.14136, -0.85, 25.080006)
+script = ExtResource("10_6l0n2")
+
+[node name="Checkpoint6" type="Area3D" parent="RaceTrack" unique_id=1702446652]
+transform = Transform3D(-0.31083024, 0, 0.9504655, 0, 1, 0, -0.9504655, 0, -0.31083024, 38.098537, -0.85, 59.57765)
+script = ExtResource("10_6l0n2")
+
+[node name="Checkpoint7" type="Area3D" parent="RaceTrack" unique_id=142644246]
+transform = Transform3D(0.94449663, 0, 0.32852128, 0, 1, 0, -0.32852128, 0, 0.9444966, 4.161502, -0.85, 48.900227)
+script = ExtResource("10_6l0n2")
+
+[node name="StartLabel" type="Label3D" parent="." unique_id=844424536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6937084, 4.5, 0.06476173)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "START / FINISH"
+font_size = 120
+outline_size = 30

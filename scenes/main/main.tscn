@@ -7,11 +7,13 @@
 [ext_resource type="PackedScene" path="res://scenes/proving_grounds/proving_grounds.tscn" id="4_level"]
 [ext_resource type="PackedScene" path="res://scenes/hud/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu/pause_menu.tscn" id="6_pause"]
+[ext_resource type="PackedScene" path="res://scenes/dirt_track/dirt_track.tscn" id="7_track"]
 
 [node name="Main" type="Node" unique_id=1761967612]
 script = ExtResource("1_iuonh")
 player_scene = ExtResource("3_player")
-level_scene = ExtResource("4_level")
+race_level_scene = ExtResource("7_track")
+free_roam_level_scene = ExtResource("4_level")
 
 [node name="LevelRoot" type="Node3D" parent="." unique_id=768745525]
 

@@ -12,6 +12,7 @@ extends Control
 @onready var _pause_panel : PanelContainer = %PausePanel
 @onready var _settings_panel : SettingsPanel = %SettingsPanel
 @onready var _resume_button : Button = %ResumeButton
+@onready var _restart_button : Button = %RestartButton
 @onready var _reset_button : Button = %ResetButton
 @onready var _settings_button : Button = %SettingsButton
 @onready var _main_menu_button : Button = %MainMenuButton
@@ -23,6 +24,7 @@ func _ready() -> void:
 	hide()
 
 	_resume_button.pressed.connect(close)
+	_restart_button.pressed.connect(_on_restart_pressed)
 	_reset_button.pressed.connect(_on_reset_pressed)
 	_settings_button.pressed.connect(_show_settings)
 	_main_menu_button.pressed.connect(_on_main_menu_pressed)
@@ -84,6 +86,11 @@ func _on_reset_pressed() -> void:
 	if is_instance_valid(Ref.player):
 		Ref.player.reset_vehicle()
 	close()
+
+
+func _on_restart_pressed() -> void:
+	hide()
+	Bus.on_restart_requested.emit()
 
 
 func _on_main_menu_pressed() -> void:

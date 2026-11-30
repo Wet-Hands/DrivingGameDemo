@@ -7,3 +7,10 @@
 ## Root of a playable level. Instanced into Ref.level_root by Main.
 class_name Level3D
 extends Component3D
+
+## Where the player's vehicle starts. Defaults to the level origin.
+@export var spawn_point : Marker3D
+
+
+func get_spawn_transform() -> Transform3D:
+	return spawn_point.global_transform if spawn_point else global_transform

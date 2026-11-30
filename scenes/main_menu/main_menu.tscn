@@ -53,11 +53,17 @@ horizontal_alignment = 1
 [node name="HSeparator" type="HSeparator" parent="CenterContainer/MainPanel/Margin/VBox"]
 layout_mode = 2
 
-[node name="PlayButton" type="Button" parent="CenterContainer/MainPanel/Margin/VBox"]
+[node name="RaceButton" type="Button" parent="CenterContainer/MainPanel/Margin/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-text = "Play"
+text = "Race"
+
+[node name="FreeRoamButton" type="Button" parent="CenterContainer/MainPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Free Roam"
 
 [node name="SettingsButton" type="Button" parent="CenterContainer/MainPanel/Margin/VBox"]
 unique_name_in_owner = true

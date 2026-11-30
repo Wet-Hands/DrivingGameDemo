@@ -4,11 +4,16 @@
 [ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Dark/texture_01.png" id="2_y3c8v"]
 [ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Light/texture_01.png" id="3_n5mhg"]
 [ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Light/texture_07.png" id="4_1hwip"]
+[ext_resource type="Resource" path="res://assets/surfaces/asphalt.tres" id="5_bjyc6"]
 [ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Red/texture_09.png" id="5_wt5yu"]
 [ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Orange/texture_09.png" id="6_bjyc6"]
 [ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Orange/texture_03.png" id="7_f80qe"]
 [ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Green/texture_10.png" id="8_6ypwk"]
 [ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Purple/texture_04.png" id="9_avpbq"]
+[ext_resource type="Resource" path="res://assets/surfaces/grass.tres" id="11_f80qe"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Green/texture_01.png" id="12_6ypwk"]
+[ext_resource type="Resource" path="res://assets/surfaces/mud.tres" id="13_avpbq"]
+[ext_resource type="Resource" path="res://assets/surfaces/sand.tres" id="14_5wh35"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5wh35"]
 sky_horizon_color = Color(0.66, 0.67, 0.69, 1)
@@ -96,6 +101,37 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5pe2w"]
+albedo_color = Color(0.32, 0.32, 0.35, 1)
+albedo_texture = ExtResource("3_n5mhg")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_048eb"]
+albedo_texture = ExtResource("12_6ypwk")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bd7gd"]
+albedo_color = Color(0.42, 0.3, 0.18, 1)
+albedo_texture = ExtResource("3_n5mhg")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v1mn0"]
+albedo_color = Color(0.95, 0.85, 0.6, 1)
+albedo_texture = ExtResource("3_n5mhg")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
 [node name="ProvingGrounds" type="Node3D" unique_id=1675636237]
 script = ExtResource("1_xu06c")
 
@@ -151,7 +187,7 @@ pixel_size = 0.01
 billboard = 2
 outline_modulate = Color(0.08, 0.08, 0.1, 1)
 text = "W/S  throttle / brake
-A/D  steer
+A/D  steer    Arrows  lean
 R  reset    Esc  pause
 F3  force arrows
 Gamepad supported"
@@ -160,6 +196,7 @@ outline_size = 16
 
 [node name="DragStrip" type="CSGCombiner3D" parent="Geometry" unique_id=938638688]
 use_collision = true
+metadata/surface = ExtResource("5_bjyc6")
 
 [node name="Strip" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=1002038927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -53)
@@ -567,6 +604,7 @@ outline_size = 40
 
 [node name="SkidPad" type="CSGCombiner3D" parent="Geometry" unique_id=1265243451]
 use_collision = true
+metadata/surface = ExtResource("5_bjyc6")
 
 [node name="Ring" type="CSGCombiner3D" parent="Geometry/SkidPad" unique_id=1351504578]
 
@@ -929,3 +967,86 @@ outline_modulate = Color(0.08, 0.08, 0.1, 1)
 text = "KICKERS"
 font_size = 160
 outline_size = 40
+
+[node name="SurfaceLanes" type="Node3D" parent="Geometry" unique_id=1947692687]
+
+[node name="LaneAsphalt" type="CSGCombiner3D" parent="Geometry/SurfaceLanes" unique_id=1439655359]
+use_collision = true
+metadata/surface = ExtResource("5_bjyc6")
+
+[node name="Strip" type="CSGBox3D" parent="Geometry/SurfaceLanes/LaneAsphalt" unique_id=1397787356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 12)
+size = Vector3(90, 0.06, 7)
+material = SubResource("StandardMaterial3D_5pe2w")
+
+[node name="LabelAsphalt" type="Label3D" parent="Geometry/SurfaceLanes" unique_id=1034637500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.5, 12)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "ASPHALT"
+font_size = 96
+outline_size = 24
+
+[node name="LaneGrass" type="CSGCombiner3D" parent="Geometry/SurfaceLanes" unique_id=430563240]
+use_collision = true
+metadata/surface = ExtResource("11_f80qe")
+
+[node name="Strip" type="CSGBox3D" parent="Geometry/SurfaceLanes/LaneGrass" unique_id=225083821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 20)
+size = Vector3(90, 0.06, 7)
+material = SubResource("StandardMaterial3D_048eb")
+
+[node name="LabelGrass" type="Label3D" parent="Geometry/SurfaceLanes" unique_id=1763005653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.5, 20)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "GRASS"
+font_size = 96
+outline_size = 24
+
+[node name="LaneMud" type="CSGCombiner3D" parent="Geometry/SurfaceLanes" unique_id=360298369]
+use_collision = true
+metadata/surface = ExtResource("13_avpbq")
+
+[node name="Strip" type="CSGBox3D" parent="Geometry/SurfaceLanes/LaneMud" unique_id=949272160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 28)
+size = Vector3(90, 0.06, 7)
+material = SubResource("StandardMaterial3D_bd7gd")
+
+[node name="LabelMud" type="Label3D" parent="Geometry/SurfaceLanes" unique_id=1644811386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.5, 28)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "MUD"
+font_size = 96
+outline_size = 24
+
+[node name="LaneSand" type="CSGCombiner3D" parent="Geometry/SurfaceLanes" unique_id=720406215]
+use_collision = true
+metadata/surface = ExtResource("14_5wh35")
+
+[node name="Strip" type="CSGBox3D" parent="Geometry/SurfaceLanes/LaneSand" unique_id=2102902390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 36)
+size = Vector3(90, 0.06, 7)
+material = SubResource("StandardMaterial3D_v1mn0")
+
+[node name="LabelSand" type="Label3D" parent="Geometry/SurfaceLanes" unique_id=1072882440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.5, 36)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "SAND"
+font_size = 96
+outline_size = 24
+
+[node name="LanesLabel" type="Label3D" parent="Geometry/SurfaceLanes" unique_id=2034500638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 5, 24)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "SURFACES  (drive east)"
+font_size = 120
+outline_size = 30

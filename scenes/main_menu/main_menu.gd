@@ -9,15 +9,17 @@ extends Control
 
 @onready var _main_panel : PanelContainer = %MainPanel
 @onready var _settings_panel : SettingsPanel = %SettingsPanel
-@onready var _play_button : Button = %PlayButton
+@onready var _race_button : Button = %RaceButton
+@onready var _free_roam_button : Button = %FreeRoamButton
 @onready var _settings_button : Button = %SettingsButton
 @onready var _quit_button : Button = %QuitButton
 
 
 func _ready() -> void:
-	_play_button.pressed.connect(_on_play_pressed)
+	_race_button.pressed.connect(Bus.on_play_button_pressed.emit.bind(&"race"))
+	_free_roam_button.pressed.connect(Bus.on_play_button_pressed.emit.bind(&"free_roam"))
 	_settings_button.pressed.connect(_show_settings)
-	_quit_button.pressed.connect(_on_quit_pressed)
+	_quit_button.pressed.connect(get_tree().quit)
 	_settings_panel.back_pressed.connect(_show_main)
 
 	# Quitting isn't meaningful in a browser tab.
@@ -39,7 +41,7 @@ func _unhandled_input(event : InputEvent) -> void:
 func _show_main() -> void:
 	_settings_panel.hide()
 	_main_panel.show()
-	_play_button.grab_focus.call_deferred()
+	_race_button.grab_focus.call_deferred()
 
 
 func _show_settings() -> void:
@@ -51,11 +53,3 @@ func _show_settings() -> void:
 func _on_visibility_changed() -> void:
 	if is_visible_in_tree():
 		_show_main()
-
-
-func _on_play_pressed() -> void:
-	Bus.on_play_button_pressed.emit()
-
-
-func _on_quit_pressed() -> void:
-	get_tree().quit()

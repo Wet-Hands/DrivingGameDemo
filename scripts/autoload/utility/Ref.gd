@@ -17,3 +17,5 @@ var debug_root : MenuRoot
 
 ## The vehicle being driven, or null while in the main menu.
 var player : VehicleController3D
+## The active race, or null in free roam / menus. Set by RaceTrack itself.
+var race : RaceTrack

@@ -8,15 +8,21 @@ Unlike most of my recent Godot projects, this is not based on my work on the Lib
 
 | Action | Keyboard / Mouse | Gamepad |
 |---|---|---|
-| Throttle / brake (reverse when stopped) | W / S or Up / Down | Right / left trigger (analog) |
-| Steer | A / D or Left / Right | Left stick (analog) |
+| Throttle / brake (reverse when stopped) | W / S | Right / left trigger (analog) |
+| Steer (also leans the rider into the turn; yaws in the air) | A / D | Left stick X (analog) |
+| Lean forward / back (shifts weight; pitches in the air) | Up / Down arrows | Left stick Y |
 | Orbit camera | Mouse | Right stick |
 | Zoom camera | Mouse wheel, `=` / `-` | D-pad up / down |
 | Reset vehicle | R | Y / Triangle |
-| Pause | Esc | Start |
+| Pause (restart, reset, settings, main menu) | Esc | Start |
 | Toggle force debug arrows | F3 | Back / Select |
 
 The car also rights itself automatically after sitting flipped for 2.5 s (with an on-screen countdown).
+
+## Game modes
+
+- **Race** - a 374 m dirt loop (`scenes/dirt_track/`): 3 laps through 8 ordered checkpoints, with whoops, a tabletop jump, a mud pit and a sand trap. Grass off the track is slow. Best lap, best race and a **ghost of your best lap** are saved to `user://race_records.cfg`; the ghost replays alongside you on later laps.
+- **Free Roam** - the Proving Grounds test area, now with asphalt / grass / mud / sand test lanes.
 
 ## How the vehicle works
 
@@ -28,6 +34,14 @@ The ATV is a single `RigidBody3D` (`VehicleController3D`) with four `RayCastWhee
 4. **Grip budget (friction ellipse)** - both forces are limited by `tire_grip x load`. With `prioritize_cornering_grip` on, cornering claims its grip first and drive/brake get the remainder (traction-control style), so throttle never breaks the rear loose mid-corner. Turn it off for a driftier feel.
 
 Stability comes from a low custom center of mass, speed-sensitive steering lock and an adjustable `roll_torque_reduction` (applies tire forces closer to CoM height).
+
+**Surfaces.** A `SurfaceType` resource (`assets/surfaces/*.tres`) scales grip and rolling resistance and sets the dust color. Tag any collider (or an ancestor, e.g. a `CSGCombiner3D`) with metadata `surface`; untagged ground uses the vehicle's `default_surface`. Measured top speeds on the race track: dirt 20.3 m/s, sand 16, grass 14.4, mud 13-15.
+
+**Weight transfer.** Wheels run in two passes: suspension first (giving each wheel's real load), then tire forces. Cornering force uses the mass each tire actually carries, so braking, cornering and the rider's lean move grip between tires.
+
+**Rider weight shift and air control.** Leaning moves the center of mass (forward/back and into turns). In the air, lean pitches the ATV (backflips/frontflips) and steering yaws it to line up landings. With no lean input, pitch eases to match the flight path and roll always self-levels, so jumps land cleanly by default. A simple primitive rider leans to show the shift.
+
+**Differential.** `LOCKED` (default, like a real ATV solid rear axle) forces both rear wheels toward the same speed: drives through a lifted wheel but scrubs in tight turns. `OPEN` splits drive equally, so the wheel with least grip limits both. In a full-lock test at 60% throttle: locked 4.3 m/s on a 3.0 m radius vs open 7.3 m/s on 3.6 m.
 
 Wheels are configured per node: `is_motor` (receives drive) and `is_steering` (turned by input), so drivetrain layouts are data, not code.
 
@@ -57,13 +71,17 @@ The test level (`scenes/proving_grounds/`) is built from CSG with Kenney prototy
 
 ```
 scenes/
-  main/                 Entry point: spawns level + player on Play
+  main/                 Entry point: spawns level + player, restart / main menu
+  dirt_track/           Race level
+  hud/ pause_menu/ settings_panel/
   main_menu/            Main menu + settings (volume, fullscreen, vsync)
   vehicle_controller/   ATV scene, controller and chase camera
   proving_grounds/      Test level
 scripts/
   autoload/utility/     Ref (node references), Bus (global signals)
-  nodes/atv/            RayCastWheel
+  nodes/atv/            RayCastWheel, WheelDust, RiderVisual
+  nodes/race/           Checkpoint, RaceTrack (laps, timing, records, ghost)
+  resources/            SurfaceType
   nodes/debug/          DebugArrows3D
   nodes/component_base/ Base component classes
 assets/dev_assets/      Kenney prototype textures (CC0)

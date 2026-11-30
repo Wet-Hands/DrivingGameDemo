@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SurfaceType" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/surface_type.gd" id="1_p7qeb"]
+
+[resource]
+script = ExtResource("1_p7qeb")
+display_name = "Asphalt"
+grip_multiplier = 1.15
+rolling_resistance_multiplier = 0.5
+dust_color = Color(0.5, 0.5, 0.5, 0.3)
+dust_amount = 0.0
