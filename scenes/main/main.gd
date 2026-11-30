@@ -1,32 +1,30 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Ian Day
+#
+# This file is part of DrivingGameDemo, released under the MIT License.
+# See the LICENSE file in the project root for full license text.
+
+## Game entry point: registers root nodes with Ref and spawns the level and player on Play.
 extends Node
 
-@export var player_scene_uid : String
-@export var level_scene_uid : String
+@export var player_scene : PackedScene
+@export var level_scene : PackedScene
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	_init_references()
-	
 	Bus.on_play_button_pressed.connect(_on_play_button_pressed)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 #----------------#
 # Public Methods #
 #----------------#
 
 func init_player() -> void:
-	var player_scene : PackedScene = load(player_scene_uid)
 	var player_node : VehicleController3D = player_scene.instantiate()
 	Ref.entity_root.add_child(player_node)
-	print(player_scene)
 
 
 func init_level() -> void:
-	var level_scene : PackedScene = load(level_scene_uid)
 	var level_node : Level3D = level_scene.instantiate()
 	Ref.level_root.add_child(level_node)
 

@@ -5,7 +5,7 @@
 # See the LICENSE file in the project root for full license text.
 
 class_name VehicleController3D
-extends ATVBody3D
+extends RigidBody3D
 
 @export var wheels : Array[RayCastWheel]
 
@@ -109,7 +109,8 @@ func _basic_steering_rotation(delta : float, forward_speed : float) -> void:
 	var max_turn := deg_to_rad(lerpf(tire_max_turn_degrees, tire_max_turn_degrees_at_speed, speed_ratio))
 	var turn_input := Input.get_axis("turn_right", "turn_left") * tire_turn_speed
 
-	for wheel in [$Wheel_FL, $Wheel_FR]:
+	for wheel in wheels:
+		if !wheel.is_steering: continue
 		if turn_input:
 			wheel.rotation.y = clampf(wheel.rotation.y + turn_input * delta, -max_turn, max_turn)
 		else:

@@ -4,10 +4,10 @@
 # This file is part of DrivingGameDemo, released under the MIT License.
 # See the LICENSE file in the project root for full license text.
 
-class_name Component2D
-extends Node2D
+class_name Component3D
+extends Node3D
 
 @export var target : Node
 @export var debug : bool = false
 
-var initial_position : Vector2
+var initial_position : Vector3

@@ -4,11 +4,12 @@
 # This file is part of DrivingGameDemo, released under the MIT License.
 # See the LICENSE file in the project root for full license text.
 
+## Global references to the main scene's root nodes. Filled in by Main on startup.
 extends Node
 
-@onready var level_root : Node3D
-@onready var entity_root : Node3D
+var level_root : Node3D
+var entity_root : Node3D
 
-@onready var main_menu_root : MenuRoot
-@onready var pause_root : MenuRoot
-@onready var debug_root : MenuRoot
+var main_menu_root : MenuRoot
+var pause_root : MenuRoot
+var debug_root : MenuRoot
