@@ -6,13 +6,17 @@ Unlike most of my recent Godot projects, this is not based on my work on the Lib
 
 ## Controls
 
-| Input | Action |
-|---|---|
-| W / S | Throttle / brake (reverse when stopped) |
-| A / D | Steer |
-| Mouse | Orbit camera |
-| Mouse wheel, `=` / `-` | Zoom camera |
-| F3 | Toggle force debug arrows |
+| Action | Keyboard / Mouse | Gamepad |
+|---|---|---|
+| Throttle / brake (reverse when stopped) | W / S or Up / Down | Right / left trigger (analog) |
+| Steer | A / D or Left / Right | Left stick (analog) |
+| Orbit camera | Mouse | Right stick |
+| Zoom camera | Mouse wheel, `=` / `-` | D-pad up / down |
+| Reset vehicle | R | Y / Triangle |
+| Pause | Esc | Start |
+| Toggle force debug arrows | F3 | Back / Select |
+
+The car also rights itself automatically after sitting flipped for 2.5 s (with an on-screen countdown).
 
 ## How the vehicle works
 

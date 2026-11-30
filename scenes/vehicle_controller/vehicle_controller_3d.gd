@@ -7,6 +7,9 @@
 class_name VehicleController3D
 extends RigidBody3D
 
+## Emitted when the car is put back on its wheels (manually or by auto reset).
+signal vehicle_reset
+
 @export var wheels : Array[RayCastWheel]
 
 @export_group("Engine")
@@ -57,6 +60,15 @@ extends RigidBody3D
 ## 1 = tire forces act at CoM height (no roll or pitch from cornering or throttle).
 @export_range(0.0, 1.0) var roll_torque_reduction := 0.0
 
+@export_group("Reset")
+## Seconds the car must sit flipped (on its side or roof, nearly stopped) before it
+## rights itself. 0 disables auto reset; the reset_vehicle action always works.
+@export var auto_reset_delay := 2.5
+## Counts as flipped when the body's up vector Y drops below this (0.3 = tilted ~72 degrees).
+@export_range(0.0, 1.0) var flipped_threshold := 0.3
+## Height above the current position to drop the car from when resetting.
+@export var reset_lift := 1.0
+
 @export_group("Debug")
 ## Optional arrow drawer for visualizing forces. Toggle in game with the toggle_debug_arrows action (F3).
 @export var debug_arrows : DebugArrows3D
@@ -69,7 +81,16 @@ const DEBUG_GRAVITY_COLOR := Color(0.1, 0.1, 0.1)      # black: weight, drawn fr
 const DEBUG_VELOCITY_COLOR := Color(1.0, 1.0, 1.0)     # white: velocity (m/s, not a force)
 
 var motor_input := 0.0
+## Signed speed along the car's forward axis (m/s). Read by the HUD.
+var forward_speed := 0.0
+## Wheels touching the ground this physics step.
+var grounded_wheel_count := 0
+## Seconds left until auto reset while flipped, or -1.0 when the car isn't flipped.
+var auto_reset_time_left := -1.0
+
 var _motor_wheel_count := 1
+var _flipped_time := 0.0
+var _reset_requested := false
 
 
 func _ready() -> void:
@@ -81,18 +102,26 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# Polling instead of press/release events: releasing one pedal no longer zeroes the other.
+	# get_axis is analog, so triggers give partial throttle/brake.
 	motor_input = Input.get_axis("deceleration", "acceleration")
-	var forward_speed := -global_basis.z.dot(linear_velocity)
+	forward_speed = -global_basis.z.dot(linear_velocity)
+
+	if Input.is_action_just_pressed("reset_vehicle"):
+		reset_vehicle()
+	_update_auto_reset(delta)
 
 	_basic_steering_rotation(delta, forward_speed)
 	_apply_air_drag()
 
+	grounded_wheel_count = 0
 	for wheel in wheels:
 		# Set the ray length before casting so this frame's cast uses it.
 		wheel.target_position.y = -(wheel.rest_distance + wheel.wheel_radius + wheel.over_extension)
 		wheel.force_raycast_update()
+		if wheel.is_colliding():
+			grounded_wheel_count += 1
 		var wheel_load := _handle_wheel_suspension(wheel)
-		_handle_tire_forces(wheel, wheel_load, forward_speed, delta)
+		_handle_tire_forces(wheel, wheel_load, delta)
 
 	if _is_debug_drawing():
 		var com := to_global(center_of_mass)
@@ -100,21 +129,60 @@ func _physics_process(delta: float) -> void:
 		debug_arrows.add_velocity(com, linear_velocity, DEBUG_VELOCITY_COLOR)
 		debug_arrows.flush()
 
+
+# Teleporting a rigid body is only reliable from inside its own physics callback.
+func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
+	if !_reset_requested: return
+	_reset_requested = false
+
+	# Keep the heading (flattened onto the ground), drop everything else: sit upright, a bit higher.
+	var back := state.transform.basis.z
+	back.y = 0.0
+	var yaw := atan2(back.x, back.z) if back.length_squared() > 0.01 else 0.0
+	state.transform = Transform3D(Basis(Vector3.UP, yaw), state.transform.origin + Vector3.UP * reset_lift)
+	state.linear_velocity = Vector3.ZERO
+	state.angular_velocity = Vector3.ZERO
+
+#----------------#
+# Public Methods #
+#----------------#
+
+## Puts the car back on its wheels where it is, facing the same way. Applied next physics step.
+func reset_vehicle() -> void:
+	_reset_requested = true
+	_flipped_time = 0.0
+	auto_reset_time_left = -1.0
+	for wheel in wheels:
+		wheel.rotation.y = 0.0
+	sleeping = false
+	vehicle_reset.emit()
+
 #-----------------#
 # Private Methods #
 #-----------------#
 
-func _basic_steering_rotation(delta : float, forward_speed : float) -> void:
-	var speed_ratio := clampf(absf(forward_speed) / max_speed, 0.0, 1.0)
+func _update_auto_reset(delta : float) -> void:
+	var is_flipped := global_basis.y.y < flipped_threshold and linear_velocity.length() < 3.0
+	if auto_reset_delay <= 0.0 or !is_flipped:
+		_flipped_time = 0.0
+		auto_reset_time_left = -1.0
+		return
+
+	_flipped_time += delta
+	auto_reset_time_left = maxf(auto_reset_delay - _flipped_time, 0.0)
+	if _flipped_time >= auto_reset_delay:
+		reset_vehicle()
+
+
+func _basic_steering_rotation(delta : float, speed : float) -> void:
+	var speed_ratio := clampf(absf(speed) / max_speed, 0.0, 1.0)
 	var max_turn := deg_to_rad(lerpf(tire_max_turn_degrees, tire_max_turn_degrees_at_speed, speed_ratio))
-	var turn_input := Input.get_axis("turn_right", "turn_left") * tire_turn_speed
+	# Steer toward an angle proportional to input: keys give full lock, a stick gives partial.
+	var target_angle := Input.get_axis("turn_right", "turn_left") * max_turn
 
 	for wheel in wheels:
 		if !wheel.is_steering: continue
-		if turn_input:
-			wheel.rotation.y = clampf(wheel.rotation.y + turn_input * delta, -max_turn, max_turn)
-		else:
-			wheel.rotation.y = move_toward(wheel.rotation.y, 0, tire_turn_speed * delta)
+		wheel.rotation.y = move_toward(wheel.rotation.y, target_angle, tire_turn_speed * delta)
 
 
 func _apply_air_drag() -> void:
@@ -174,7 +242,7 @@ func _handle_wheel_suspension(raycast : RayCastWheel) -> float:
 
 
 ## Drive, braking, rolling resistance and cornering, combined and capped by tire grip.
-func _handle_tire_forces(raycast : RayCastWheel, wheel_load : float, forward_speed : float, delta : float) -> void:
+func _handle_tire_forces(raycast : RayCastWheel, wheel_load : float, delta : float) -> void:
 	if !raycast.is_colliding() or wheel_load <= 0.0: return
 
 	var wheel_position := raycast.wheel_mesh.global_position

@@ -10,6 +10,10 @@ extends Node
 var level_root : Node3D
 var entity_root : Node3D
 
+var hud_root : MenuRoot
 var main_menu_root : MenuRoot
 var pause_root : MenuRoot
 var debug_root : MenuRoot
+
+## The vehicle being driven, or null while in the main menu.
+var player : VehicleController3D

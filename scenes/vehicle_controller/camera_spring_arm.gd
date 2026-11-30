@@ -19,6 +19,8 @@ extends SpringArm3D
 @export var mouse_sensitivity : float = 0.005
 @export_range(-90.0, 0.0, 0.1, "radians_as_degrees") var min_vertical_angle : float = -PI / 2
 @export_range(0.0, 90.0, 0.1, "radians_as_degrees") var max_vertical_angle : float = PI / 4
+## Right-stick look speed (radians per second at full deflection).
+@export var gamepad_look_speed := 2.5
 ## Starting pitch: slightly looking down at the car.
 @export_range(-90.0, 90.0, 0.1, "radians_as_degrees") var default_pitch : float = deg_to_rad(-15.0)
 
@@ -59,6 +61,8 @@ func _ready() -> void:
 	if target is CollisionObject3D:
 		# Don't let the arm collide with the car it's following.
 		add_excluded_object((target as CollisionObject3D).get_rid())
+	if target and target.has_signal("vehicle_reset"):
+		target.connect("vehicle_reset", _on_target_reset)
 
 	if target:
 		var flat := _get_flat_heading()
@@ -82,6 +86,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if target == null: return
 
+	# Right stick look. Mouse look is event-based in _unhandled_input.
+	var look := Input.get_vector("camera_look_left", "camera_look_right", "camera_look_up", "camera_look_down")
+	if look != Vector2.ZERO:
+		_yaw_offset = wrapf(_yaw_offset - look.x * gamepad_look_speed * delta, -PI, PI)
+		_pitch = clampf(_pitch - look.y * gamepad_look_speed * delta, min_vertical_angle, max_vertical_angle)
+
 	# Heading: follow the car only while it's reasonably upright.
 	if target.global_basis.y.y > upright_threshold:
 		var flat := _get_flat_heading()
@@ -101,6 +111,14 @@ func _physics_process(delta: float) -> void:
 #-----------------#
 # Private Methods #
 #-----------------#
+
+func _on_target_reset() -> void:
+	# The car is about to be set upright facing its flattened heading: swing straight behind it.
+	_yaw_offset = 0.0
+	var flat := _get_flat_heading()
+	if !is_nan(flat):
+		_heading = flat
+
 
 func _apply_rotation() -> void:
 	# Built from yaw + pitch only: no roll can ever reach the camera.

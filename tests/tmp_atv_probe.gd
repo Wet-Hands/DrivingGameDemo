@@ -1,28 +1,28 @@
 extends Node3D
 
 var car : VehicleController3D
-var arm : SpringArm3D
-var cam : Camera3D
+var hud : Hud
 var t := 0.0
 var next_log := 0.0
-var max_cam_roll := 0.0
+var reset_count := 0
 
 func _ready() -> void:
 	add_child(load("res://scenes/proving_grounds/proving_grounds.tscn").instantiate())
 	car = load("uid://bcgwrrwrk08cb").instantiate()
-	# Dropped from 3 m with a tumble so it lands on its roof.
-	car.transform = Transform3D(Basis.from_euler(Vector3(0.3, 0.6, 2.6)), Vector3(0, 2.0, 0))
+	# Upside down on the ground.
+	car.transform = Transform3D(Basis(Vector3.FORWARD, PI) * Basis(Vector3.UP, 0.7), Vector3(10, 0.0, 10))
 	add_child(car)
-	car.angular_velocity = Vector3(1.5, 0.0, 4.0)
-	arm = car.get_node("SpringArm3D")
-	cam = arm.get_node("Camera3D")
+	car.vehicle_reset.connect(func(): reset_count += 1; print(">>> vehicle_reset at t=%.2f" % t))
+	Ref.player = car
+	hud = load("res://scenes/hud/hud.tscn").instantiate()
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	layer.add_child(hud)
 
 func _physics_process(delta: float) -> void:
 	t += delta
-	var cam_roll := rad_to_deg(asin(clampf(cam.global_basis.x.y, -1, 1)))
-	max_cam_roll = maxf(max_cam_roll, absf(cam_roll))
 	if t >= next_log:
-		next_log += 0.25
-		print("t=%.2f car_up.y=%.2f | cam_roll=%.2f max_cam_roll=%.2f arm_len=%.2f cam_dist=%.2f yaw=%.1f" % [
-			t, car.global_basis.y.y, cam_roll, max_cam_roll, arm.spring_length,
-			cam.global_position.distance_to(arm.global_position), rad_to_deg(arm.global_rotation.y)])
+		next_log += 0.5
+		var flip_panel : Control = hud.get_node("%FlipPanel")
+		print("t=%.1f up.y=%.2f reset_left=%.2f hud_prompt=%s resets=%d pos=%s" % [
+			t, car.global_basis.y.y, car.auto_reset_time_left, flip_panel.visible, reset_count, car.global_position.snapped(Vector3.ONE * 0.01)])

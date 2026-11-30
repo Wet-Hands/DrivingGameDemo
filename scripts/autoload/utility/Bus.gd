@@ -5,7 +5,12 @@
 # See the LICENSE file in the project root for full license text.
 
 ## Global signal bus for decoupled communication between systems.
+## Signals are emitted from other scripts, so Godot can't see them used here.
 extends Node
 
-@warning_ignore("unused_signal") # Emitted by MainMenu, connected in Main.
+@warning_ignore_start("unused_signal")
+
+## MainMenu -> Main: start driving.
 signal on_play_button_pressed
+## PauseMenu -> Main: leave the level and return to the main menu.
+signal on_main_menu_requested
