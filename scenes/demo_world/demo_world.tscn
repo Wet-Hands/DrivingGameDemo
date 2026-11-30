@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d1koncoh6bfyh"]
 
 [ext_resource type="Script" uid="uid://bwaq5k5w7yach" path="res://scripts/nodes/level/level_3d.gd" id="1_d7qe6"]
+[ext_resource type="Texture2D" uid="uid://k76ieem16dhi" path="res://assets/dev_assets/prototype_textures/Green/texture_10.png" id="2_gersw"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d7qe6"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -15,7 +16,8 @@ sky = SubResource("Sky_gersw")
 glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d7qe6"]
-albedo_color = Color(0.4509804, 0.43137255, 0.16470589, 1)
+albedo_texture = ExtResource("2_gersw")
+uv1_triplanar = true
 
 [node name="DemoWorld" type="Node3D" unique_id=903084838]
 script = ExtResource("1_d7qe6")
@@ -33,6 +35,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=938199439]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.5)
-size = Vector3(50, 0.5, 50)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -13)
+size = Vector3(50, 0.5, 75)
 material = SubResource("StandardMaterial3D_d7qe6")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1715212237]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 4, 0, -32.408703)
+size = Vector3(9, 2, 2)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=214696784]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -7, 0, 0)
+radius = 0.25
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1300105308]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -7, 0, 1)
+radius = 0.25
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=908842861]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -7, 0, 2)
+radius = 0.25
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1008750550]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -7, 0, -3.473206)
+radius = 0.125
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1054864862]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -7, 0, -2.473206)
+radius = 0.125
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=616839423]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -7, 0, -1.473206)
+radius = 0.125
