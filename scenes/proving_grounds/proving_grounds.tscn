@@ -1,0 +1,929 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/nodes/level/level_3d.gd" id="1_xu06c"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Dark/texture_01.png" id="2_y3c8v"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Light/texture_01.png" id="3_n5mhg"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Light/texture_07.png" id="4_1hwip"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Red/texture_09.png" id="5_wt5yu"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Orange/texture_09.png" id="6_bjyc6"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Orange/texture_03.png" id="7_f80qe"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Green/texture_10.png" id="8_6ypwk"]
+[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Purple/texture_04.png" id="9_avpbq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5wh35"]
+sky_horizon_color = Color(0.66, 0.67, 0.69, 1)
+ground_horizon_color = Color(0.66, 0.67, 0.69, 1)
+
+[sub_resource type="Sky" id="Sky_5pe2w"]
+sky_material = SubResource("ProceduralSkyMaterial_5wh35")
+
+[sub_resource type="Environment" id="Environment_048eb"]
+background_mode = 2
+sky = SubResource("Sky_5pe2w")
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jvqqh"]
+albedo_texture = ExtResource("2_y3c8v")
+uv1_scale = Vector3(0.125, 0.125, 0.125)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hsh8a"]
+albedo_texture = ExtResource("3_n5mhg")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nt4af"]
+albedo_texture = ExtResource("4_1hwip")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i8p18"]
+albedo_texture = ExtResource("3_n5mhg")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7rkb"]
+albedo_texture = ExtResource("5_wt5yu")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_palo4"]
+albedo_texture = ExtResource("6_bjyc6")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sl3vk"]
+albedo_texture = ExtResource("6_bjyc6")
+uv1_triplanar = true
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_bd7gd"]
+material = SubResource("StandardMaterial3D_sl3vk")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v1mn0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s0q0w"]
+albedo_texture = ExtResource("7_f80qe")
+uv1_scale = Vector3(0.125, 0.125, 0.125)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0h7ab"]
+albedo_texture = ExtResource("8_6ypwk")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ugykn"]
+albedo_texture = ExtResource("9_avpbq")
+uv1_scale = Vector3(0.125, 0.125, 0.125)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[node name="ProvingGrounds" type="Node3D" unique_id=1675636237]
+script = ExtResource("1_xu06c")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=873258853]
+environment = SubResource("Environment_048eb")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=101658994]
+transform = Transform3D(-0.8660254, 0.38302228, -0.32139385, 0, 0.64278764, 0.76604444, 0.50000006, 0.66341394, -0.5566704, 0, 20, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Geometry" type="Node3D" parent="." unique_id=75381698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Ground" type="CSGCombiner3D" parent="Geometry" unique_id=1361992001]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="Geometry/Ground" unique_id=404375259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -75)
+size = Vector3(260, 2, 240)
+material = SubResource("StandardMaterial3D_jvqqh")
+
+[node name="WallNorth" type="CSGBox3D" parent="Geometry/Ground" unique_id=491387540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -196)
+size = Vector3(264, 3, 2)
+material = SubResource("StandardMaterial3D_hsh8a")
+
+[node name="WallSouth" type="CSGBox3D" parent="Geometry/Ground" unique_id=807168140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 46)
+size = Vector3(264, 3, 2)
+material = SubResource("StandardMaterial3D_hsh8a")
+
+[node name="WallWest" type="CSGBox3D" parent="Geometry/Ground" unique_id=24017715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -131, 1.5, -75)
+size = Vector3(2, 3, 240)
+material = SubResource("StandardMaterial3D_hsh8a")
+
+[node name="WallEast" type="CSGBox3D" parent="Geometry/Ground" unique_id=728268286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 1.5, -75)
+size = Vector3(2, 3, 240)
+material = SubResource("StandardMaterial3D_hsh8a")
+
+[node name="SpawnPad" type="CSGCombiner3D" parent="Geometry" unique_id=1445097475]
+use_collision = true
+
+[node name="Pad" type="CSGBox3D" parent="Geometry/SpawnPad" unique_id=804798693]
+size = Vector3(8, 0.06, 8)
+material = SubResource("StandardMaterial3D_nt4af")
+
+[node name="ControlsSign" type="Label3D" parent="Geometry" unique_id=1176579161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.2, -4)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "W/S  throttle / brake
+A/D  steer
+F3  force arrows"
+font_size = 64
+outline_size = 16
+
+[node name="DragStrip" type="CSGCombiner3D" parent="Geometry" unique_id=938638688]
+use_collision = true
+
+[node name="Strip" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=1002038927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -53)
+size = Vector3(10, 0.06, 94)
+material = SubResource("StandardMaterial3D_i8p18")
+
+[node name="Gate0PostL" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=752451079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.75, -6)
+size = Vector3(0.5, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate0PostR" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=1712421807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.75, -6)
+size = Vector3(0.5, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate0Bar" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=478826949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -6)
+size = Vector3(13.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate1PostL" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=1251732717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.75, -26)
+size = Vector3(0.5, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate1PostR" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=1014519708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.75, -26)
+size = Vector3(0.5, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate1Bar" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=953747779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -26)
+size = Vector3(13.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate2PostL" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=1117475451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.75, -46)
+size = Vector3(0.5, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate2PostR" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=234481639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.75, -46)
+size = Vector3(0.5, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate2Bar" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=2117409819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -46)
+size = Vector3(13.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate3PostL" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=1896456155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.75, -66)
+size = Vector3(0.5, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate3PostR" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=376609717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.75, -66)
+size = Vector3(0.5, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate3Bar" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=2072901254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -66)
+size = Vector3(13.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate4PostL" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=253433597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.75, -86)
+size = Vector3(0.5, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate4PostR" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=1129768323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.75, -86)
+size = Vector3(0.5, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate4Bar" type="CSGBox3D" parent="Geometry/DragStrip" unique_id=1717748179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -86)
+size = Vector3(13.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Gate0Label" type="Label3D" parent="Geometry" unique_id=1221629802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -5.7)
+pixel_size = 0.01
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "START"
+font_size = 96
+outline_size = 24
+
+[node name="Gate1Label" type="Label3D" parent="Geometry" unique_id=1814455639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -25.7)
+pixel_size = 0.01
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "20 m"
+font_size = 96
+outline_size = 24
+
+[node name="Gate2Label" type="Label3D" parent="Geometry" unique_id=322088502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -45.7)
+pixel_size = 0.01
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "40 m"
+font_size = 96
+outline_size = 24
+
+[node name="Gate3Label" type="Label3D" parent="Geometry" unique_id=2097179088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -65.7)
+pixel_size = 0.01
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "60 m"
+font_size = 96
+outline_size = 24
+
+[node name="Gate4Label" type="Label3D" parent="Geometry" unique_id=1625994545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -85.7)
+pixel_size = 0.01
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "80 m"
+font_size = 96
+outline_size = 24
+
+[node name="DragLabel" type="Label3D" parent="Geometry" unique_id=519562900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -10)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "DRAG STRIP"
+font_size = 160
+outline_size = 40
+
+[node name="Jump" type="CSGCombiner3D" parent="Geometry" unique_id=69794387]
+use_collision = true
+
+[node name="Tabletop" type="CSGPolygon3D" parent="Geometry/Jump" unique_id=2142046471]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, -100)
+polygon = PackedVector2Array(0, 0, 8, 1.6, 16, 1.6, 30, 0)
+depth = 10.0
+material = SubResource("StandardMaterial3D_palo4")
+
+[node name="JumpLabel" type="Label3D" parent="Geometry" unique_id=1900954955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -108)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "JUMP"
+font_size = 160
+outline_size = 40
+
+[node name="BoxWall" type="Node3D" parent="Geometry" unique_id=36218523]
+
+[node name="Box0" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=575690042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box0" unique_id=1473612149]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box0" unique_id=761640422]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box1" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=1061224608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.53, 0.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box1" unique_id=509680529]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box1" unique_id=1822248246]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box2" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=1996715390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51, 0.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box2" unique_id=2130310159]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box2" unique_id=341917551]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box3" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=2004685836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51, 0.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box3" unique_id=1909204749]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box3" unique_id=1620449533]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box4" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=252669540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.53, 0.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box4" unique_id=307742158]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box4" unique_id=110763100]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box5" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=575812736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box5" unique_id=2033824151]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box5" unique_id=1146939202]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box6" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=733489494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.04, 1.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box6" unique_id=1306346600]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box6" unique_id=2029897053]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box7" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=2136664421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 1.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box7" unique_id=1388598811]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box7" unique_id=1380777110]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box8" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=403550477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box8" unique_id=1974246946]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box8" unique_id=1159446522]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box9" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=1185777929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 1.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box9" unique_id=2036253741]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box9" unique_id=1228011879]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box10" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=1971379353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.04, 1.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box10" unique_id=603210855]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box10" unique_id=758309588]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box11" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=516855237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.53, 2.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box11" unique_id=253609388]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box11" unique_id=913068588]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box12" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=1590468780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51, 2.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box12" unique_id=289240036]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box12" unique_id=2029592674]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box13" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=1530062160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51, 2.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box13" unique_id=622751474]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box13" unique_id=239329330]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box14" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=372171126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.53, 2.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box14" unique_id=239656439]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box14" unique_id=632730559]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box15" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=1515404976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 3.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box15" unique_id=1482884096]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box15" unique_id=1293792472]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box16" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=1573658564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box16" unique_id=167103331]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box16" unique_id=1775109352]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Box17" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=1235484357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 3.5, -160)
+mass = 3.0
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Box17" unique_id=1714417864]
+mesh = SubResource("BoxMesh_bd7gd")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box17" unique_id=1012465346]
+shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Slalom" type="CSGCombiner3D" parent="Geometry" unique_id=1331508062]
+use_collision = true
+
+[node name="Cone0" type="CSGCylinder3D" parent="Geometry/Slalom" unique_id=1820965651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.6, -15)
+radius = 0.35
+height = 1.2
+sides = 16
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Cone1" type="CSGCylinder3D" parent="Geometry/Slalom" unique_id=3320356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.6, -25)
+radius = 0.35
+height = 1.2
+sides = 16
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Cone2" type="CSGCylinder3D" parent="Geometry/Slalom" unique_id=169875508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.6, -35)
+radius = 0.35
+height = 1.2
+sides = 16
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Cone3" type="CSGCylinder3D" parent="Geometry/Slalom" unique_id=446641289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.6, -45)
+radius = 0.35
+height = 1.2
+sides = 16
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Cone4" type="CSGCylinder3D" parent="Geometry/Slalom" unique_id=2092999981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.6, -55)
+radius = 0.35
+height = 1.2
+sides = 16
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Cone5" type="CSGCylinder3D" parent="Geometry/Slalom" unique_id=1355717053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.6, -65)
+radius = 0.35
+height = 1.2
+sides = 16
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Cone6" type="CSGCylinder3D" parent="Geometry/Slalom" unique_id=2022801607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.6, -75)
+radius = 0.35
+height = 1.2
+sides = 16
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Cone7" type="CSGCylinder3D" parent="Geometry/Slalom" unique_id=1183193909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.6, -85)
+radius = 0.35
+height = 1.2
+sides = 16
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="Cone8" type="CSGCylinder3D" parent="Geometry/Slalom" unique_id=610841522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.6, -95)
+radius = 0.35
+height = 1.2
+sides = 16
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="SlalomLabel" type="Label3D" parent="Geometry" unique_id=1515335968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 6, -10)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "SLALOM"
+font_size = 160
+outline_size = 40
+
+[node name="SkidPad" type="CSGCombiner3D" parent="Geometry" unique_id=1265243451]
+use_collision = true
+
+[node name="Ring" type="CSGCombiner3D" parent="Geometry/SkidPad" unique_id=1351504578]
+
+[node name="Outer" type="CSGCylinder3D" parent="Geometry/SkidPad/Ring" unique_id=127596629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, -30)
+radius = 18.0
+height = 0.06
+sides = 64
+material = SubResource("StandardMaterial3D_s0q0w")
+
+[node name="Inner" type="CSGCylinder3D" parent="Geometry/SkidPad/Ring" unique_id=124544982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, -30)
+operation = 2
+radius = 12.0
+height = 0.2
+sides = 64
+material = SubResource("StandardMaterial3D_s0q0w")
+
+[node name="CenterPillar" type="CSGCylinder3D" parent="Geometry/SkidPad" unique_id=759017105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0.5, -30)
+radius = 2.0
+height = 1.0
+sides = 32
+material = SubResource("StandardMaterial3D_r7rkb")
+
+[node name="SkidLabel" type="Label3D" parent="Geometry" unique_id=281131872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 5, -30)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "SKID PAD"
+font_size = 160
+outline_size = 40
+
+[node name="Washboard" type="CSGCombiner3D" parent="Geometry" unique_id=500510456]
+use_collision = true
+
+[node name="Strip" type="CSGBox3D" parent="Geometry/Washboard" unique_id=1716675778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, -102)
+size = Vector3(10, 0.06, 44)
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log0" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=733892071]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -82.5)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log1" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=510590921]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -85.1)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log2" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=608311006]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -87.7)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log3" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=619414927]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -90.3)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log4" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=1807610915]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -92.9)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log5" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=1998344892]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -95.5)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log6" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=1955732124]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -98.1)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log7" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=713521529]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -100.7)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log8" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=2078247816]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -103.3)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log9" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=112738221]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -105.9)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log10" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=1439422741]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -108.5)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log11" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=841854609]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -111.1)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log12" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=2136649218]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -113.7)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log13" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=711496120]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -116.3)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log14" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=1332470415]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -118.9)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Log15" type="CSGCylinder3D" parent="Geometry/Washboard" unique_id=236798501]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 45, 0, -121.5)
+radius = 0.2
+height = 10.0
+sides = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="WashLabel" type="Label3D" parent="Geometry" unique_id=1854972062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 5, -76)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "WASHBOARD"
+font_size = 160
+outline_size = 40
+
+[node name="Moguls" type="CSGCombiner3D" parent="Geometry" unique_id=693269595]
+use_collision = true
+
+[node name="Mogul0" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=1330580531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.60161, -2.2230184, -60.976555)
+radius = 3.1472604
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul1" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=1479636595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.19214, -2.7470694, -79.82118)
+radius = 3.7004793
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul2" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=503089071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.163055, -3.0651407, -94.79002)
+radius = 3.7943583
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul3" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=689678156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.108, -2.309338, -108.01083)
+radius = 3.156865
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul4" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=333249993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.46956, -2.1815388, -125.746544)
+radius = 3.25627
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul5" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=1729768331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.705826, -2.3705435, -63.05351)
+radius = 3.1001527
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul6" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=2076174492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.09995, -2.93276, -77.3079)
+radius = 3.920133
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul7" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=159875148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.29458, -3.322308, -93.46802)
+radius = 3.883511
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul8" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=721652483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.90884, -2.1202025, -110.91831)
+radius = 2.6297863
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul9" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=947345910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.229065, -3.1868753, -127.09133)
+radius = 3.713707
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul10" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=1521647642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.86159, -2.040446, -64.18801)
+radius = 2.8221908
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul11" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=1881580752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.830574, -2.2382882, -79.03242)
+radius = 2.8335803
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul12" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=75983409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.21186, -1.9563512, -91.73734)
+radius = 2.6457655
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul13" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=1781109076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.48426, -1.5884448, -108.69835)
+radius = 2.6878426
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul14" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=201154815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.28573, -2.9232397, -124.704506)
+radius = 3.8443038
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul15" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=1348418694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104.46655, -2.3724222, -60.244423)
+radius = 3.098801
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul16" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=65752756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103.71417, -3.117146, -78.02441)
+radius = 3.7343764
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul17" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=808834582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.998314, -2.0623574, -91.45948)
+radius = 3.004788
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul18" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=1899026064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106.159515, -2.3437219, -112.68521)
+radius = 3.1422243
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="Mogul19" type="CSGSphere3D" parent="Geometry/Moguls" unique_id=900640423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103.40258, -1.9633955, -126.78883)
+radius = 2.589388
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_0h7ab")
+
+[node name="MogulLabel" type="Label3D" parent="Geometry" unique_id=1819433597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92, 6, -55)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "MOGULS"
+font_size = 160
+outline_size = 40
+
+[node name="HillClimb" type="CSGCombiner3D" parent="Geometry" unique_id=1307047427]
+use_collision = true
+
+[node name="Hill" type="CSGPolygon3D" parent="Geometry/HillClimb" unique_id=731414083]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -68, 0, -30)
+polygon = PackedVector2Array(0, 0, 22, 4, 32, 4, 54, 0)
+depth = 14.0
+material = SubResource("StandardMaterial3D_ugykn")
+
+[node name="HillLabel" type="Label3D" parent="Geometry" unique_id=1408081739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 9, -57)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "HILL CLIMB"
+font_size = 160
+outline_size = 40
+
+[node name="Kickers" type="CSGCombiner3D" parent="Geometry" unique_id=1102177904]
+use_collision = true
+
+[node name="Kicker0" type="CSGPolygon3D" parent="Geometry/Kickers" unique_id=3480751]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -72.5, 0, -110)
+polygon = PackedVector2Array(0, 0, 3, 0.5, 3.6, 0.5, 3.6, 0)
+depth = 5.0
+material = SubResource("StandardMaterial3D_palo4")
+
+[node name="Kicker1" type="CSGPolygon3D" parent="Geometry/Kickers" unique_id=173805603]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -63.5, 0, -110)
+polygon = PackedVector2Array(0, 0, 4.5, 1, 5.1, 1, 5.1, 0)
+depth = 5.0
+material = SubResource("StandardMaterial3D_palo4")
+
+[node name="Kicker2" type="CSGPolygon3D" parent="Geometry/Kickers" unique_id=1458200394]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -54.5, 0, -110)
+polygon = PackedVector2Array(0, 0, 6, 1.5, 6.6, 1.5, 6.6, 0)
+depth = 5.0
+material = SubResource("StandardMaterial3D_palo4")
+
+[node name="KickerLabel" type="Label3D" parent="Geometry" unique_id=1280137334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 5, -106)
+pixel_size = 0.01
+billboard = 2
+outline_modulate = Color(0.08, 0.08, 0.1, 1)
+text = "KICKERS"
+font_size = 160
+outline_size = 40

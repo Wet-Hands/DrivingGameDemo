@@ -7,7 +7,7 @@
 [node name="Main" type="Node" unique_id=1761967612]
 script = ExtResource("1_iuonh")
 player_scene_uid = "uid://bcgwrrwrk08cb"
-level_scene_uid = "uid://d1koncoh6bfyh"
+level_scene_uid = "res://scenes/proving_grounds/proving_grounds.tscn"
 
 [node name="LevelRoot" type="Node3D" parent="." unique_id=768745525]
 
