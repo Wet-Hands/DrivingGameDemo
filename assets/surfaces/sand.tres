@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="SurfaceType" format=3]
+[gd_resource type="Resource" script_class="SurfaceType" format=3 uid="uid://bju44w5kgh6dn"]
 
-[ext_resource type="Script" path="res://scripts/resources/surface_type.gd" id="1_acbuh"]
+[ext_resource type="Script" uid="uid://bdi4cbhwsyjam" path="res://scripts/resources/surface_type.gd" id="1_acbuh"]
 
 [resource]
 script = ExtResource("1_acbuh")
 display_name = "Sand"
-grip_multiplier = 0.7
-rolling_resistance_multiplier = 4.0
+grip_multiplier = 0.3
+rolling_resistance_multiplier = 0.3
 dust_color = Color(0.85, 0.75, 0.55, 0.7)
 dust_amount = 1.0

@@ -49,7 +49,7 @@ The ATV is a single `RigidBody3D` (`VehicleController3D`) with four `ShapeCastWh
 
 Stability comes from a low custom center of mass, speed-sensitive steering lock and an adjustable `roll_torque_reduction` (applies tire forces closer to CoM height).
 
-**Surfaces.** A `SurfaceType` resource (`assets/surfaces/*.tres`) scales grip and rolling resistance and sets the dust color. Tag any collider (or an ancestor, e.g. a `CSGCombiner3D`) with metadata `surface`; untagged ground uses the vehicle's `default_surface`. Measured top speeds on the race track: dirt 20.3 m/s, sand 16, grass 14.4, mud 13-15.
+**Surfaces.** A `SurfaceType` resource (`assets/surfaces/*.tres`) scales grip and rolling resistance and sets the dust color. Tag any collider (or an ancestor, e.g. a `CSGCombiner3D`) with metadata `surface`; untagged ground uses the vehicle's `default_surface`. Measured top speeds on the race track: dirt 20.3 m/s, grass 14.4, mud 13-15. Sand is tuned like ice (grip x0.15, almost no drag): the ATV slides straight on when steered at speed.
 
 **Weight transfer.** Wheels run in two passes: suspension first (giving each wheel's real load), then tire forces. Cornering force uses the mass each tire actually carries, so braking, cornering and the rider's lean move grip between tires.
 

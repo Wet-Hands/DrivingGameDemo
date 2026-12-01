@@ -13,7 +13,7 @@
 [ext_resource type="Resource" path="res://assets/surfaces/grass.tres" id="11_f80qe"]
 [ext_resource type="Texture2D" uid="uid://dr8qhcyd8wjrw" path="res://assets/dev_assets/prototype_textures/Green/texture_01.png" id="12_6ypwk"]
 [ext_resource type="Resource" path="res://assets/surfaces/mud.tres" id="13_avpbq"]
-[ext_resource type="Resource" path="res://assets/surfaces/sand.tres" id="14_5wh35"]
+[ext_resource type="Resource" uid="uid://bju44w5kgh6dn" path="res://assets/surfaces/sand.tres" id="14_5wh35"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5wh35"]
 sky_horizon_color = Color(0.66, 0.67, 0.69, 1)
@@ -631,7 +631,7 @@ metadata/surface = ExtResource("5_bjyc6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, -30)
 radius = 18.0
 height = 0.06
-sides = 64
+sides = 32
 material = SubResource("StandardMaterial3D_s0q0w")
 
 [node name="Inner" type="CSGCylinder3D" parent="Geometry/SkidPad/Ring" unique_id=124544982]
@@ -639,7 +639,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, -30)
 operation = 2
 radius = 12.0
 height = 0.2
-sides = 64
+sides = 32
 material = SubResource("StandardMaterial3D_s0q0w")
 
 [node name="CenterPillar" type="CSGCylinder3D" parent="Geometry/SkidPad" unique_id=759017105]
