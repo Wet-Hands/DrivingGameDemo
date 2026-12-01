@@ -1,14 +1,29 @@
-# DrivingGameDemo
+# Driving Game Demo
 
-A physics-driven, arcade-tuned ATV controller for **Godot 4.7** (Jolt Physics).
+A physics-driven ATV racing prototype built from scratch in **Godot 4.7** with GDScript and Jolt Physics.
 
-Unlike most of my recent Godot projects, this is not based on my work on the LibreGames Game Template, as I want to try a few new things.
+You can race three laps of a dirt track against a ghost of your best lap, or try the vehicle's handling in a test area. It plays on keyboard, gamepad or touchscreen. The vehicle doesn't use Godot's built-in `VehicleBody3D`: suspension, tire grip, drivetrain, differential and air control are written by hand on a plain `RigidBody3D`. Every force acting on it can be drawn on screen and tuned from the Inspector.
+
+<!-- TODO: replace with your demo video or a GIF -->
+**Demo video:** _coming soon_
+
+---
+
+## Highlights
+
+- **Racing.** A 374 m dirt loop with whoops, a tabletop jump, a mud pit and a sand trap. Laps are timed through 8 checkpoints that must be taken in order. Your best lap and best race are saved, and a **ghost of your best lap** races alongside you.
+- **Hand-written vehicle physics.** Sphere-swept suspension, a per-tire grip budget, weight transfer, a locked or open rear differential, and speed-sensitive steering.
+- **Surfaces.** Asphalt, dirt, grass, mud and sand each change grip, rolling resistance and dust color. Adding a surface means tagging a collider; no code changes.
+- **Rider weight shift.** Leaning moves the center of mass. In the air it controls pitch, for backflips and frontflips.
+- **Three input methods.** Keyboard and mouse, analog gamepad, and an on-screen touch layout that appears automatically on phones.
+- **Debug view.** Press F3 to draw every force on the vehicle as a colored arrow.
+- **Automated builds.** GitHub Actions exports Windows and Linux builds on every push to `main`.
 
 ## Controls
 
 | Action | Keyboard / Mouse | Gamepad |
 |---|---|---|
-| Throttle / brake (reverse when stopped) | W / S | Right / left trigger (analog) |
+| Throttle / brake (reverses when stopped) | W / S | Right / left trigger (analog) |
 | Steer (also leans the rider into the turn; no effect in the air) | A / D | Left stick X (analog) |
 | Lean forward / back (shifts weight; pitches in the air) | Up / Down arrows | Left stick Y |
 | Orbit camera | Mouse | Right stick |
@@ -17,91 +32,119 @@ Unlike most of my recent Godot projects, this is not based on my work on the Lib
 | Pause (restart, reset, settings, main menu) | Esc | Start |
 | Toggle force debug arrows | F3 | Back / Select |
 
-The car also rights itself automatically after sitting flipped for 2.5 s (with an on-screen countdown).
+If the ATV ends up on its side or roof, it rights itself after 2.5 seconds, with an on-screen countdown.
 
-## Mobile (Android / iOS)
+### Touchscreen
 
-On touchscreens an on-screen layout appears automatically (multi-touch, default theme look):
-a **stick** bottom-left (steer on X, rider lean on Y, analog), **Gas** and **Brake** bottom-right,
-and **Forces / Reset / Pause** top-right. Drag on empty screen to orbit the camera. The Android
-back button acts like Esc (back out of menus, pause while driving, quit from the main menu).
+On phones and tablets an on-screen layout appears automatically, with multi-touch support:
 
-Project setup for mobile: landscape (sensor) orientation, ETC2/ASTC texture compression enabled,
-Mobile renderer with automatic OpenGL fallback, SSAO switched off outside Forward+, safe-area
-insets for notches, and Fullscreen/VSync settings hidden on phones.
+- **Bottom left:** an analog stick. Left and right steer; up and down lean the rider.
+- **Bottom right:** **Gas** and **Brake** buttons.
+- **Top right:** **Forces**, **Reset** and **Pause**.
+- **Empty screen:** drag to orbit the camera.
 
-To test the touch layout on desktop, tick `force_visible` on `Hud/TouchControls` and enable
-*Project Settings > Input Devices > Pointing > Emulate Touch From Mouse*.
+The Android back button works like Esc. The layout respects notches and safe areas, and the HUD moves the speedometer out from under the Gas button.
+
+To try the touch layout on desktop, tick `force_visible` on `Hud/TouchControls` and enable *Project Settings > Input Devices > Pointing > Emulate Touch From Mouse*.
 
 ## Game modes
 
-- **Race** - a 374 m dirt loop (`scenes/dirt_track/`): 3 laps through 8 ordered checkpoints, with whoops, a tabletop jump, a mud pit and a sand trap. Grass off the track is slow. Best lap, best race and a **ghost of your best lap** are saved to `user://race_records.cfg`; the ghost replays alongside you on later laps.
-- **Free Roam** - the Proving Grounds test area, now with asphalt / grass / mud / sand test lanes.
+- **Race** (`scenes/dirt_track/`): 3 laps of the dirt loop. The HUD shows speed, current surface, lap count, and last and best lap times. Records and the ghost are saved to `user://race_records.cfg`, separately for each track.
+- **Free Roam** (`scenes/proving_grounds/`): a test area with one station per behavior. It has a drag strip with distance gates, a tabletop jump into a wall of physics boxes, a slalom, a skid pad, washboard, moguls, a hill climb, kicker ramps, and asphalt, grass, mud and sand test lanes.
+
+## Running the project
+
+1. Install [Godot 4.7](https://godotengine.org/download) (standard build; no C# needed).
+2. Clone the repository:
+   ```bash
+   git clone https://github.com/Wet-Hands/DrivingGameDemo.git
+   ```
+3. In the Godot Project Manager, choose **Import** and select `project.godot`.
+4. Press **F5**, then choose **Race** or **Free Roam**.
+
+Ready-made Windows and Linux builds are attached to each run in the repository's **Actions** tab.
 
 ## How the vehicle works
 
-The ATV is a single `RigidBody3D` (`VehicleController3D`) with four `ShapeCastWheel`s. Each wheel sweeps a wheel-sized sphere down its suspension travel instead of casting a single ray, so the tire has real size: it meets steps, ramp lips and logs with its leading edge and bridges gaps a ray would drop into. The spring can lean toward the contact normal (`contact_normal_influence`), so bumps push the ATV back like a real tire. The original `RayCastWheel` is kept for comparison. Every physics step, each wheel:
+The ATV is a single `RigidBody3D` (`VehicleController3D`) with four `ShapeCastWheel`s. Each wheel sweeps a wheel-sized sphere down its suspension travel instead of casting a single ray. That gives the tire real size: it hits steps, ramp lips and logs with its leading edge, and it rolls over gaps a ray would drop into.
 
-1. **Suspension** - sweeps down, applies a spring + damper force at the wheel, and reports that force as the wheel's **load**.
-2. **Longitudinal force** - drive (shaped by an acceleration curve over speed), braking, engine braking and rolling resistance. Resistive forces are capped so they stop the wheel rather than push it backwards.
-3. **Lateral force** - cancels a fraction of the tire's sideslip each step.
-4. **Grip budget (friction ellipse)** - both forces are limited by `tire_grip x load`. With `prioritize_cornering_grip` on, cornering claims its grip first and drive/brake get the remainder (traction-control style), so throttle never breaks the rear loose mid-corner. Turn it off for a driftier feel.
+Every physics step runs in two passes. Suspension runs first for all four wheels, so each tire knows its actual load before any tire forces are worked out. Then, for each wheel:
 
-Stability comes from a low custom center of mass, speed-sensitive steering lock and an adjustable `roll_torque_reduction` (applies tire forces closer to CoM height).
+1. **Suspension.** A spring and damper push the wheel against the ground. That force is the wheel's **load**. The spring can tilt toward the contact normal, so a bump pushes the ATV back as a real tire would.
+2. **Forward and back.** Drive force follows an acceleration curve over speed. Braking, engine braking and rolling resistance always oppose motion, and they're capped so they stop the wheel instead of pushing it backwards.
+3. **Sideways.** A cornering force cancels part of the tire's sideways slip.
+4. **Grip budget.** The combined force is limited to `tire_grip × load`. With `prioritize_cornering_grip` on, cornering takes its share of grip first and drive or braking gets what's left, a form of traction control. Throttle then can't break the rear loose mid-corner. Turn it off for a driftier feel.
 
-**Surfaces.** A `SurfaceType` resource (`assets/surfaces/*.tres`) scales grip and rolling resistance and sets the dust color. Tag any collider (or an ancestor, e.g. a `CSGCombiner3D`) with metadata `surface`; untagged ground uses the vehicle's `default_surface`. Measured top speeds on the race track: dirt 20.3 m/s, grass 14.4, mud 13-15. Sand is tuned like ice (grip x0.15, almost no drag): the ATV slides straight on when steered at speed.
+Because grip comes from each tire's real load, braking, cornering and rider lean all move grip between tires.
 
-**Weight transfer.** Wheels run in two passes: suspension first (giving each wheel's real load), then tire forces. Cornering force uses the mass each tire actually carries, so braking, cornering and the rider's lean move grip between tires.
+**Differential.** `LOCKED` is the default, like a real ATV's solid rear axle: both rear wheels are pushed toward the same speed. It keeps driving with one wheel in the air but scrubs in tight turns. `OPEN` splits drive equally, so the wheel with the least grip limits both. In a full-lock test at 60% throttle, the locked diff held 4.3 m/s on a 3.0 m radius; the open diff held 7.3 m/s on a 3.6 m radius.
 
-**Rider weight shift and air control.** Leaning moves the center of mass (forward/back and into turns). In the air, forward/back lean pitches the ATV (backflips/frontflips); steering does nothing, so line up before takeoff. With no lean input, pitch eases to match the flight path and roll always self-levels, so jumps land cleanly by default. A simple primitive rider leans to show the shift.
+**Surfaces.** A `SurfaceType` resource (`assets/surfaces/*.tres`) scales grip and rolling resistance and sets dust color and amount. To use one, give a collider (or a parent node such as a `CSGCombiner3D`) a `surface` metadata entry. Untagged ground uses the vehicle's `default_surface`. Measured top speeds on the race track: dirt 20.3 m/s, grass 14.4, mud 13–15. Sand has very low grip, so the ATV keeps sliding straight when steered at speed.
 
-**Differential.** `LOCKED` (default, like a real ATV solid rear axle) forces both rear wheels toward the same speed: drives through a lifted wheel but scrubs in tight turns. `OPEN` splits drive equally, so the wheel with least grip limits both. In a full-lock test at 60% throttle: locked 4.3 m/s on a 3.0 m radius vs open 7.3 m/s on 3.6 m.
+**Air control.** In the air, steering does nothing, so line up before takeoff. Forward and back lean pitches the ATV. With no lean input, pitch eases to match the flight path and roll levels itself, so jumps land cleanly by default.
 
-Wheels are configured per node: `is_motor` (receives drive) and `is_steering` (turned by input), so drivetrain layouts are data, not code.
+**Stability.** A low custom center of mass, speed-sensitive steering lock (25° at a standstill down to 8° at top speed), and an adjustable `roll_torque_reduction` that applies tire forces closer to center-of-mass height.
 
-## Camera
+**Data-driven layout.** Each wheel has `is_motor` (receives drive) and `is_steering` (turned by input) flags, so drivetrain layout is set in the scene, not in code.
 
-`CameraSpringArm` is `top_level`: it follows the car's position and *flattened* heading only, so the view never rolls with the body. Heading tracking pauses while the car is on its side or upside down, and position/heading/zoom are all smoothed.
+### Camera
 
-## Debugging
+`CameraSpringArm` follows the ATV's position and its heading flattened onto the ground, so the view never rolls with the body. It stops following heading while the ATV is on its side or upside down. Position, heading and zoom are all smoothed.
 
-`DebugArrows3D` draws every applied force in world space (F3):
+### Force debug arrows
+
+`DebugArrows3D` draws every force applied to the vehicle (F3 to toggle):
 
 | Color | Force |
 |---|---|
 | Green | Suspension |
-| Blue | Drive / brake / rolling resistance |
+| Blue | Drive, brake and rolling resistance |
 | Red | Cornering grip |
 | Yellow | Tire at its grip limit (sliding) |
 | Purple | Air drag |
 | Black | Weight (from the center of mass) |
 | White | Velocity |
 
-## Proving Grounds
+### Tuning
 
-The test level (`scenes/proving_grounds/`) is built from CSG with Kenney prototype textures, with one station per behaviour: drag strip with distance gates, tabletop jump into a physics box wall, slalom, skid pad, washboard, moguls, hill climb and kicker ramps.
+Every value is exposed in the Inspector, grouped:
 
-## Project layout
+| Group | Key settings |
+|---|---|
+| Engine | `acceleration`, `max_speed`, `max_reverse_speed`, `acceleration_curve`, `differential` |
+| Brakes & Resistance | `brake_deceleration`, `rolling_resistance`, `engine_braking_deceleration`, `air_drag`, `hold_when_stopped` |
+| Steering | `tire_turn_speed`, `tire_max_turn_degrees`, `tire_max_turn_degrees_at_speed` |
+| Stability | `center_of_mass_offset`, `tire_grip`, `prioritize_cornering_grip`, `roll_torque_reduction`, `default_surface` |
+| Rider | `lean_shift_lateral`, `lean_shift_longitudinal`, `air_pitch_rate`, `air_auto_level` |
+| Reset | `auto_reset_delay`, `flipped_threshold` |
+
+## Project structure
 
 ```
 scenes/
-  main/                 Entry point: spawns level + player, restart / main menu
+  main/                 Entry point: loads the level and player, handles restart and main menu
+  main_menu/            Main menu and settings (volume, fullscreen, vsync)
   dirt_track/           Race level
+  proving_grounds/      Free Roam test level
   hud/ pause_menu/ settings_panel/
-  main_menu/            Main menu + settings (volume, fullscreen, vsync)
-  vehicle_controller/   ATV scene, controller and chase camera
-  proving_grounds/      Test level
+  vehicle_controller/   ATV scene, physics controller and chase camera
 scripts/
-  autoload/utility/     Ref (node references), Bus (global signals)
-  nodes/atv/            ShapeCastWheel (in use), RayCastWheel, WheelDust, RiderVisual
+  autoload/utility/     Ref (node references) and Bus (global signals)
+  nodes/atv/            ShapeCastWheel (in use), RayCastWheel (original, kept for comparison), WheelDust
+  nodes/race/           Checkpoint and RaceTrack (laps, timing, records, ghost)
   nodes/user_interface/touch/  TouchInput, TouchButton, TouchJoystick, TouchControls
-  nodes/race/           Checkpoint, RaceTrack (laps, timing, records, ghost)
-  resources/            SurfaceType
   nodes/debug/          DebugArrows3D
-  nodes/component_base/ Base component classes
-assets/dev_assets/      Kenney prototype textures (CC0)
+  resources/            SurfaceType
+  nodes/component_base/ Shared base classes
+assets/
+  surfaces/             Surface presets: asphalt, dirt, grass, mud, sand
+  dev_assets/           Kenney prototype textures (CC0)
+.github/workflows/      Windows and Linux export on every push to main
 ```
 
-## License
+## Built with
 
-MIT - see [LICENSE](LICENSE). Prototype textures by [Kenney](https://kenney.nl) (CC0).
+- [Godot 4.7](https://godotengine.org/) and GDScript
+- Jolt Physics (Godot's built-in 3D physics option)
+- GitHub Actions for automated builds
+- Git, with [Conventional Commits](https://www.conventionalcommits.org/)
