@@ -32,7 +32,7 @@ radial_segments = 8
 rings = 2
 
 [node name="ATVBody3D" type="RigidBody3D" unique_id=961404984 node_paths=PackedStringArray("wheels", "debug_arrows")]
-mass = 30.0
+mass = 50.0
 physics_material_override = SubResource("PhysicsMaterial_body")
 script = ExtResource("1_i2lpl")
 wheels = [NodePath("Wheel_FL"), NodePath("Wheel_BL"), NodePath("Wheel_FR"), NodePath("Wheel_BR")]
