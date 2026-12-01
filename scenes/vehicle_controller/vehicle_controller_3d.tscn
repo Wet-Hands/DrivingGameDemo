@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cyjvwjv28p1h1" path="res://scenes/vehicle_controller/vehicle_controller_3d.gd" id="1_i2lpl"]
 [ext_resource type="Script" uid="uid://dbjrtdyydmjpd" path="res://scripts/nodes/atv/shape_cast_wheel.gd" id="2_f8wbi"]
+[ext_resource type="Texture2D" uid="uid://byos5s7ghjiqc" path="res://assets/dev_assets/prototype_textures/Light/texture_08.png" id="3_1ww1e"]
 [ext_resource type="Script" uid="uid://cbw88gje7e1l5" path="res://scenes/vehicle_controller/camera_spring_arm.gd" id="3_xumd3"]
 [ext_resource type="Script" uid="uid://cbgh5ysji3c5l" path="res://scripts/nodes/debug/debug_arrows_3d.gd" id="4_debug"]
+[ext_resource type="Texture2D" uid="uid://djkc11t0vbdmy" path="res://assets/dev_assets/prototype_textures/Dark/texture_08.png" id="5_ru2hg"]
 [ext_resource type="Resource" path="res://assets/surfaces/dirt.tres" id="6_dirt"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_body"]
@@ -14,7 +16,13 @@ _data = [Vector2(0, 0.8), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vect
 point_count = 4
 metadata/_snap_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y5s84"]
+albedo_texture = ExtResource("3_1ww1e")
+uv1_offset = Vector3(0, 0.25, 0)
+uv1_triplanar = true
+
 [sub_resource type="BoxMesh" id="BoxMesh_mcral"]
+material = SubResource("StandardMaterial3D_y5s84")
 size = Vector3(2, 0.5, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mcral"]
@@ -24,7 +32,7 @@ size = Vector3(2, 0.5, 1)
 radius = 0.25
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n71b5"]
-albedo_color = Color(0.33, 0.33, 0.33, 1)
+albedo_texture = ExtResource("5_ru2hg")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_mcral"]
 material = SubResource("StandardMaterial3D_n71b5")
@@ -67,59 +75,63 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 shape = SubResource("BoxShape3D_mcral")
 
 [node name="Wheel_FL" type="ShapeCast3D" parent="." unique_id=1813297536]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49999997, 0, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49999997, 0.25, -0.7)
 enabled = false
 shape = SubResource("SphereShape3D_wheel")
 script = ExtResource("2_f8wbi")
 spring_strength = 800.0
 spring_damping = 80.0
+rest_distance = 0.75
 over_extension = 0.1
 is_steering = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wheel_FL" unique_id=1864446220]
-transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 0, -0.5, 0)
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 0, -0.75, 0)
 mesh = SubResource("CylinderMesh_mcral")
 
 [node name="Wheel_BL" type="ShapeCast3D" parent="." unique_id=1858943104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50000006, 0, 0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50000006, 0.25, 0.7)
 enabled = false
 shape = SubResource("SphereShape3D_wheel")
 script = ExtResource("2_f8wbi")
 spring_strength = 800.0
 spring_damping = 80.0
+rest_distance = 0.75
 over_extension = 0.1
 is_motor = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wheel_BL" unique_id=322341460]
-transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 0, -0.5, 0)
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 0, -0.75, 0)
 mesh = SubResource("CylinderMesh_mcral")
 
 [node name="Wheel_FR" type="ShapeCast3D" parent="." unique_id=1870388718]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50000006, 0, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50000006, 0.25, -0.7)
 enabled = false
 shape = SubResource("SphereShape3D_wheel")
 script = ExtResource("2_f8wbi")
 spring_strength = 800.0
 spring_damping = 80.0
+rest_distance = 0.75
 over_extension = 0.1
 is_steering = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wheel_FR" unique_id=1906208900]
-transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 0, -0.5, 0)
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 0, -0.75, 0)
 mesh = SubResource("CylinderMesh_mcral")
 
 [node name="Wheel_BR" type="ShapeCast3D" parent="." unique_id=1276578613]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49999997, 0, 0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49999997, 0.25, 0.7)
 enabled = false
 shape = SubResource("SphereShape3D_wheel")
 script = ExtResource("2_f8wbi")
 spring_strength = 800.0
 spring_damping = 80.0
+rest_distance = 0.75
 over_extension = 0.1
 is_motor = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Wheel_BR" unique_id=983826686]
-transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 0, -0.5, 0)
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 0, -0.75, 0)
 mesh = SubResource("CylinderMesh_mcral")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=297165470]

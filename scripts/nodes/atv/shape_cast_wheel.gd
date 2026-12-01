@@ -10,6 +10,10 @@
 ## Instead of a single ray below the hub (RayCastWheel), it sweeps a wheel-sized sphere
 ## down the suspension travel. The tire has real size, so it climbs onto steps and ramp
 ## lips from their face, rolls over logs smoothly, and bridges gaps a ray would drop into.
+##
+## Mount this node at least wheel_radius above the bottom of the chassis collision shape
+## (and add that height to rest_distance). Then even when a hard landing bottoms the chassis
+## out on the ground, the sweep starts clear of the ground and the spring can lift it back up.
 class_name ShapeCastWheel
 extends ShapeCast3D
 
@@ -71,7 +75,12 @@ func update_contact() -> void:
 		contact_collider = null
 	else:
 		# The sphere's center is the hub, so how far it got is the spring length.
-		spring_length = get_closest_collision_safe_fraction() * travel
+		var fraction := get_closest_collision_safe_fraction()
+		# A sweep that starts already inside the ground reports contact at full travel.
+		# Treat it as fully compressed (bump stop) so the spring pushes out hardest.
+		if fraction >= 0.999:
+			fraction = 0.0
+		spring_length = fraction * travel
 		# Several contacts are possible (e.g. ground and a log); use the one most below the hub.
 		var down := -global_basis.y
 		var best := 0

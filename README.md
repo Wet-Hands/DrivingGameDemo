@@ -9,7 +9,7 @@ Unlike most of my recent Godot projects, this is not based on my work on the Lib
 | Action | Keyboard / Mouse | Gamepad |
 |---|---|---|
 | Throttle / brake (reverse when stopped) | W / S | Right / left trigger (analog) |
-| Steer (also leans the rider into the turn; yaws in the air) | A / D | Left stick X (analog) |
+| Steer (also leans the rider into the turn; no effect in the air) | A / D | Left stick X (analog) |
 | Lean forward / back (shifts weight; pitches in the air) | Up / Down arrows | Left stick Y |
 | Orbit camera | Mouse | Right stick |
 | Zoom camera | Mouse wheel, `=` / `-` | D-pad up / down |
@@ -53,7 +53,7 @@ Stability comes from a low custom center of mass, speed-sensitive steering lock 
 
 **Weight transfer.** Wheels run in two passes: suspension first (giving each wheel's real load), then tire forces. Cornering force uses the mass each tire actually carries, so braking, cornering and the rider's lean move grip between tires.
 
-**Rider weight shift and air control.** Leaning moves the center of mass (forward/back and into turns). In the air, lean pitches the ATV (backflips/frontflips) and steering yaws it to line up landings. With no lean input, pitch eases to match the flight path and roll always self-levels, so jumps land cleanly by default. A simple primitive rider leans to show the shift.
+**Rider weight shift and air control.** Leaning moves the center of mass (forward/back and into turns). In the air, forward/back lean pitches the ATV (backflips/frontflips); steering does nothing, so line up before takeoff. With no lean input, pitch eases to match the flight path and roll always self-levels, so jumps land cleanly by default. A simple primitive rider leans to show the shift.
 
 **Differential.** `LOCKED` (default, like a real ATV solid rear axle) forces both rear wheels toward the same speed: drives through a lifted wheel but scrubs in tight turns. `OPEN` splits drive equally, so the wheel with least grip limits both. In a full-lock test at 60% throttle: locked 4.3 m/s on a 3.0 m radius vs open 7.3 m/s on 3.6 m.
 

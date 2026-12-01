@@ -91,9 +91,6 @@ enum Differential {
 @export var lean_speed := 5.0
 ## Pitch rate (rad/s) the rider can hold in the air at full forward/back lean.
 @export var air_pitch_rate := 3.0
-## Yaw rate (rad/s) in the air at full steering input, for lining up landings.
-## Roll is never player-controlled in the air: it always self-levels.
-@export var air_yaw_rate := 2.0
 ## How quickly air control reaches the requested rate (1/s). Higher = snappier.
 @export var air_control_response := 6.0
 ## With no lean input in the air, the nose turns to follow the direction of travel and the
@@ -262,9 +259,10 @@ func _update_rider_lean(delta : float) -> void:
 		-lean.x * lean_shift_lateral, 0.0, -lean.y * lean_shift_longitudinal)
 
 
-## In the air the rider's lean rotates the whole ATV: forward/back pitches, steering yaws.
+## In the air the rider's forward/back lean pitches the whole ATV.
 ## Rate-based: the rider asks for a spin rate and torque is applied to reach it.
-## Pitch self-levels when not leaning, roll always self-levels (see air_auto_level).
+## Pitch self-levels when not leaning and roll always self-levels (see air_auto_level).
+## Yaw is never touched: steering does nothing in the air, and any spin from takeoff carries over.
 func _apply_air_control() -> void:
 	var local_spin := global_basis.inverse() * angular_velocity
 	var forward := -global_basis.z
@@ -280,9 +278,6 @@ func _apply_air_control() -> void:
 		var current_pitch := asin(clampf(forward.y, -1.0, 1.0))
 		pitch_rate = (target_pitch - current_pitch) * air_auto_level
 
-	# Positive rotation about local Y turns the nose left, same sign as the steering axis.
-	var yaw_rate := lean.x * air_yaw_rate
-
 	var roll_error := global_basis.y.signed_angle_to(Vector3.UP.slide(forward), forward)
 	# signed_angle_to is around +forward; rolling left is around -forward (+local Z).
 	var roll_rate := -roll_error * air_auto_level
@@ -290,7 +285,7 @@ func _apply_air_control() -> void:
 	var state := PhysicsServer3D.body_get_direct_state(get_rid())
 	var inverse_inertia := state.inverse_inertia if state else Vector3.ONE
 	var local_torque := Vector3.ZERO
-	for entry in [[0, pitch_rate], [1, yaw_rate], [2, roll_rate]]:
+	for entry in [[0, pitch_rate], [2, roll_rate]]:
 		var axis : int = entry[0]
 		var rate_change : float = (entry[1] - local_spin[axis]) * air_control_response
 		# Torque = inertia x angular acceleration, so the feel doesn't depend on the body's mass.
