@@ -40,9 +40,9 @@ To test the touch layout on desktop, tick `force_visible` on `Hud/TouchControls`
 
 ## How the vehicle works
 
-The ATV is a single `RigidBody3D` (`VehicleController3D`) with four `RayCastWheel`s. Every physics step, each wheel:
+The ATV is a single `RigidBody3D` (`VehicleController3D`) with four `ShapeCastWheel`s. Each wheel sweeps a wheel-sized sphere down its suspension travel instead of casting a single ray, so the tire has real size: it meets steps, ramp lips and logs with its leading edge and bridges gaps a ray would drop into. The spring can lean toward the contact normal (`contact_normal_influence`), so bumps push the ATV back like a real tire. The original `RayCastWheel` is kept for comparison. Every physics step, each wheel:
 
-1. **Suspension** - casts down, applies a spring + damper force at the wheel, and reports that force as the wheel's **load**.
+1. **Suspension** - sweeps down, applies a spring + damper force at the wheel, and reports that force as the wheel's **load**.
 2. **Longitudinal force** - drive (shaped by an acceleration curve over speed), braking, engine braking and rolling resistance. Resistive forces are capped so they stop the wheel rather than push it backwards.
 3. **Lateral force** - cancels a fraction of the tire's sideslip each step.
 4. **Grip budget (friction ellipse)** - both forces are limited by `tire_grip x load`. With `prioritize_cornering_grip` on, cornering claims its grip first and drive/brake get the remainder (traction-control style), so throttle never breaks the rear loose mid-corner. Turn it off for a driftier feel.
@@ -93,7 +93,7 @@ scenes/
   proving_grounds/      Test level
 scripts/
   autoload/utility/     Ref (node references), Bus (global signals)
-  nodes/atv/            RayCastWheel, WheelDust, RiderVisual
+  nodes/atv/            ShapeCastWheel (in use), RayCastWheel, WheelDust, RiderVisual
   nodes/user_interface/touch/  TouchInput, TouchButton, TouchJoystick, TouchControls
   nodes/race/           Checkpoint, RaceTrack (laps, timing, records, ghost)
   resources/            SurfaceType

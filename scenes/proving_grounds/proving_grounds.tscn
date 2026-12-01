@@ -1,17 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d3xfkbhsymv8l"]
 
-[ext_resource type="Script" path="res://scripts/nodes/level/level_3d.gd" id="1_xu06c"]
-[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Dark/texture_01.png" id="2_y3c8v"]
-[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Light/texture_01.png" id="3_n5mhg"]
-[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Light/texture_07.png" id="4_1hwip"]
+[ext_resource type="Script" uid="uid://bwaq5k5w7yach" path="res://scripts/nodes/level/level_3d.gd" id="1_xu06c"]
+[ext_resource type="Texture2D" uid="uid://egub7mc6ywvf" path="res://assets/dev_assets/prototype_textures/Dark/texture_01.png" id="2_y3c8v"]
+[ext_resource type="Texture2D" uid="uid://dj7ufyna5dm2v" path="res://assets/dev_assets/prototype_textures/Light/texture_01.png" id="3_n5mhg"]
+[ext_resource type="Texture2D" uid="uid://oheppss0txxj" path="res://assets/dev_assets/prototype_textures/Light/texture_07.png" id="4_1hwip"]
 [ext_resource type="Resource" path="res://assets/surfaces/asphalt.tres" id="5_bjyc6"]
-[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Red/texture_09.png" id="5_wt5yu"]
-[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Orange/texture_09.png" id="6_bjyc6"]
-[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Orange/texture_03.png" id="7_f80qe"]
-[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Green/texture_10.png" id="8_6ypwk"]
-[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Purple/texture_04.png" id="9_avpbq"]
+[ext_resource type="Texture2D" uid="uid://ccqss7rwixarl" path="res://assets/dev_assets/prototype_textures/Red/texture_09.png" id="5_wt5yu"]
+[ext_resource type="Texture2D" uid="uid://bi5gv4xgmo7wx" path="res://assets/dev_assets/prototype_textures/Orange/texture_09.png" id="6_bjyc6"]
+[ext_resource type="Texture2D" uid="uid://tm67v0cok344" path="res://assets/dev_assets/prototype_textures/Orange/texture_03.png" id="7_f80qe"]
+[ext_resource type="Texture2D" uid="uid://k76ieem16dhi" path="res://assets/dev_assets/prototype_textures/Green/texture_10.png" id="8_6ypwk"]
+[ext_resource type="Texture2D" uid="uid://dq5u4361npvir" path="res://assets/dev_assets/prototype_textures/Purple/texture_04.png" id="9_avpbq"]
 [ext_resource type="Resource" path="res://assets/surfaces/grass.tres" id="11_f80qe"]
-[ext_resource type="Texture2D" path="res://assets/dev_assets/prototype_textures/Green/texture_01.png" id="12_6ypwk"]
+[ext_resource type="Texture2D" uid="uid://dr8qhcyd8wjrw" path="res://assets/dev_assets/prototype_textures/Green/texture_01.png" id="12_6ypwk"]
 [ext_resource type="Resource" path="res://assets/surfaces/mud.tres" id="13_avpbq"]
 [ext_resource type="Resource" path="res://assets/surfaces/sand.tres" id="14_5wh35"]
 
@@ -79,6 +79,15 @@ texture_filter = 5
 material = SubResource("StandardMaterial3D_sl3vk")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v1mn0"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_mcral"]
+radius = 0.75
+height = 1.5
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bjyc6"]
+radius = 0.75
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s0q0w"]
 albedo_texture = ExtResource("7_f80qe")
@@ -526,6 +535,16 @@ mesh = SubResource("BoxMesh_bd7gd")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Box17" unique_id=1012465346]
 shape = SubResource("BoxShape3D_v1mn0")
+
+[node name="Ball" type="RigidBody3D" parent="Geometry/BoxWall" unique_id=600309744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.702328, 3.5, -135)
+mass = 0.5
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BoxWall/Ball" unique_id=777644573]
+mesh = SubResource("SphereMesh_mcral")
+
+[node name="Collision" type="CollisionShape3D" parent="Geometry/BoxWall/Ball" unique_id=498382866]
+shape = SubResource("SphereShape3D_bjyc6")
 
 [node name="Slalom" type="CSGCombiner3D" parent="Geometry" unique_id=1331508062]
 use_collision = true

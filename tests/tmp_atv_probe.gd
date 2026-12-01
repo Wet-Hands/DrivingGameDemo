@@ -1,7 +1,7 @@
 extends Node3D
 
 ## Temporary drive probe: set SPAWN and watch the log.
-const SPAWN := Transform3D(Basis.IDENTITY, Vector3(0, 0, 0))
+const SPAWN := Transform3D(Basis.IDENTITY, Vector3(45, 0, -60))
 
 var car : VehicleController3D
 var t := 0.0

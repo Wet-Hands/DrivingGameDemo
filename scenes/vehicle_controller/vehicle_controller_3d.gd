@@ -23,7 +23,7 @@ enum Differential {
 	LOCKED,
 }
 
-@export var wheels : Array[RayCastWheel]
+@export var wheels : Array[ShapeCastWheel]
 
 @export_group("Engine")
 ## Drive force per motor wheel (N) at the peak of acceleration_curve.
@@ -150,7 +150,7 @@ func _ready() -> void:
 	# Auto mode puts the CoM at the middle of the collision shape, which is usually far too high.
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = center_of_mass_offset
-	_motor_wheel_count = maxi(1, wheels.filter(func(w : RayCastWheel): return w.is_motor).size())
+	_motor_wheel_count = maxi(1, wheels.filter(func(w : ShapeCastWheel): return w.is_motor).size())
 
 	_wheel_loads.resize(wheels.size())
 	_wheel_slip.resize(wheels.size())
@@ -181,11 +181,10 @@ func _physics_process(delta: float) -> void:
 	for i in wheels.size():
 		var wheel := wheels[i]
 		# Set the ray length before casting so this frame's cast uses it.
-		wheel.target_position.y = -(wheel.rest_distance + wheel.wheel_radius + wheel.over_extension)
-		wheel.force_raycast_update()
+		wheel.update_contact()
 		_wheel_loads[i] = _handle_wheel_suspension(wheel)
 		_wheel_surfaces[i] = _get_surface(wheel)
-		if wheel.is_colliding():
+		if wheel.has_contact:
 			grounded_wheel_count += 1
 	current_surface = _get_majority_surface()
 
@@ -336,9 +335,9 @@ func _get_force_position(point : Vector3) -> Vector3:
 	return point + up * height_below_com * roll_torque_reduction - global_position
 
 
-func _get_surface(wheel : RayCastWheel) -> SurfaceType:
-	if !wheel.is_colliding(): return null
-	var surface := SurfaceType.find_for(wheel.get_collider())
+func _get_surface(wheel : ShapeCastWheel) -> SurfaceType:
+	if !wheel.has_contact: return null
+	var surface := SurfaceType.find_for(wheel.contact_collider)
 	return surface if surface else default_surface
 
 
@@ -376,53 +375,50 @@ func _get_average_motor_wheel_speed() -> float:
 	var total := 0.0
 	var count := 0
 	for wheel in wheels:
-		if wheel.is_motor and wheel.is_colliding():
+		if wheel.is_motor and wheel.has_contact:
 			total += -wheel.global_basis.z.dot(_get_point_velocity(wheel.wheel_mesh.global_position))
 			count += 1
 	return total / count if count > 0 else 0.0
 
 
 ## Applies the spring force and returns this wheel's load (N), used for the grip limit.
-func _handle_wheel_suspension(raycast : RayCastWheel) -> float:
-	if !raycast.is_colliding():
-		# In the air: let the wheel hang at full extension instead of freezing where it was.
-		raycast.wheel_mesh.position.y = -(raycast.rest_distance + raycast.over_extension)
-		return 0.0
+## The wheel has already found its contact (update_contact) this step.
+func _handle_wheel_suspension(wheel : ShapeCastWheel) -> float:
+	if !wheel.has_contact: return 0.0
 
-	var contact := raycast.get_collision_point()
-	var spring_up_direction := raycast.global_basis.y
-	var spring_length := raycast.global_position.distance_to(contact) - raycast.wheel_radius
-	var offset := raycast.rest_distance - spring_length
-
-	raycast.wheel_mesh.position.y = -spring_length
-
-	var spring_force : float = raycast.spring_strength * offset
+	var spring_up_direction := wheel.global_basis.y
+	var offset := wheel.rest_distance - wheel.spring_length
+	var spring_force : float = wheel.spring_strength * offset
 
 	# Damping Force = damping * relative velocity
-	var relative_velocity := spring_up_direction.dot(_get_point_velocity(contact))
-	var spring_damping_force : float = raycast.spring_damping * relative_velocity
+	var relative_velocity := spring_up_direction.dot(_get_point_velocity(wheel.contact_point))
+	var spring_damping_force : float = wheel.spring_damping * relative_velocity
 
 	# A tire can push on the road but can't pull on it.
 	var suspension_force := maxf(spring_force - spring_damping_force, 0.0)
-	var force_vector : Vector3 = suspension_force * raycast.get_collision_normal()
 
-	apply_force(force_vector, raycast.wheel_mesh.global_position - global_position)
+	# On flat ground the axis and the normal agree. When the front of the tire meets a step
+	# or log, the normal points back at the hub, so leaning toward it pushes the ATV back.
+	var direction := spring_up_direction.lerp(wheel.contact_normal, wheel.contact_normal_influence).normalized()
+	var force_vector : Vector3 = suspension_force * direction
+
+	apply_force(force_vector, wheel.wheel_mesh.global_position - global_position)
 	if _is_debug_drawing():
-		debug_arrows.add_force(contact, force_vector, DEBUG_SUSPENSION_COLOR)
+		debug_arrows.add_force(wheel.contact_point, force_vector, DEBUG_SUSPENSION_COLOR)
 	return suspension_force
 
 
 ## Drive, braking, rolling resistance and cornering, combined and capped by tire grip.
 ## Returns how hard the tire is sliding, 0..1 (used for dust).
 func _handle_tire_forces(i : int, drive_cap : float, motor_speed : float, delta : float) -> float:
-	var raycast := wheels[i]
+	var wheel := wheels[i]
 	var wheel_load := _wheel_loads[i]
-	if !raycast.is_colliding() or wheel_load <= 0.0: return 0.0
+	if !wheel.has_contact or wheel_load <= 0.0: return 0.0
 
 	var surface := _wheel_surfaces[i]
-	var wheel_position := raycast.wheel_mesh.global_position
-	var forward_direction := -raycast.global_basis.z
-	var side_direction := raycast.global_basis.x
+	var wheel_position := wheel.wheel_mesh.global_position
+	var forward_direction := -wheel.global_basis.z
+	var side_direction := wheel.global_basis.x
 	var tire_velocity := _get_point_velocity(wheel_position)
 	var long_velocity := forward_direction.dot(tire_velocity)
 	var side_velocity := side_direction.dot(tire_velocity)
@@ -432,7 +428,7 @@ func _handle_tire_forces(i : int, drive_cap : float, motor_speed : float, delta 
 	var gravity_strength := maxf(get_gravity().length(), 0.01)
 	var loaded_mass := wheel_load / gravity_strength
 
-	raycast.wheel_mesh.rotate_x((-long_velocity * delta) / raycast.wheel_radius)
+	wheel.wheel_mesh.rotate_x((-long_velocity * delta) / wheel.wheel_radius)
 
 	# --- Longitudinal (forward/back) ---
 	# Pedal pointing against the direction of travel = brake. Near a stop it reverses instead.
@@ -446,7 +442,7 @@ func _handle_tire_forces(i : int, drive_cap : float, motor_speed : float, delta 
 	if is_braking:
 		resistance += brake_deceleration * wheel_mass * absf(motor_input)
 	elif motor_input == 0.0:
-		if raycast.is_motor:
+		if wheel.is_motor:
 			resistance += engine_braking_deceleration * mass / _motor_wheel_count
 		if hold_when_stopped and absf(forward_speed) < reverse_threshold:
 			resistance += brake_deceleration * wheel_mass
@@ -456,13 +452,13 @@ func _handle_tire_forces(i : int, drive_cap : float, motor_speed : float, delta 
 	var stop_force := -long_velocity * wheel_mass / delta
 	var long_force := clampf(stop_force, -resistance, resistance)
 
-	if raycast.is_motor and motor_input != 0.0 and !is_braking:
+	if wheel.is_motor and motor_input != 0.0 and !is_braking:
 		var top_speed := max_speed if motor_input > 0.0 else max_reverse_speed
 		var speed_ratio := clampf(absf(forward_speed) / top_speed, 0.0, 1.0)
 		var drive := acceleration * motor_input * acceleration_curve.sample_baked(speed_ratio)
 		long_force += clampf(drive, -drive_cap, drive_cap)
 
-	if raycast.is_motor and differential == Differential.LOCKED:
+	if wheel.is_motor and differential == Differential.LOCKED:
 		# A solid axle turns both wheels at one speed. The slower (inner) wheel gets pushed,
 		# the faster (outer) one dragged: equal and opposite, so it's a pure yaw moment.
 		long_force += (motor_speed - long_velocity) * locked_diff_stiffness * wheel_mass / delta
@@ -514,10 +510,10 @@ func _update_dust() -> void:
 	for i in _dust.size():
 		var wheel := wheels[i]
 		var surface := _wheel_surfaces[i]
-		if surface == null or !wheel.is_colliding():
+		if surface == null or !wheel.has_contact:
 			_dust[i].update_dust(wheel.global_position, 0.0, Color.WHITE)
 			continue
 		# More dust with speed, and a burst whenever the tire slides.
 		var speed_amount := clampf((absf(forward_speed) - 2.0) / 12.0, 0.0, 1.0)
 		var intensity := surface.dust_amount * clampf(speed_amount + _wheel_slip[i] * 2.0, 0.0, 1.0)
-		_dust[i].update_dust(wheel.get_collision_point(), intensity, surface.dust_color)
+		_dust[i].update_dust(wheel.contact_point, intensity, surface.dust_color)
