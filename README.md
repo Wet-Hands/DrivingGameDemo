@@ -5,7 +5,7 @@ A physics-driven ATV racing prototype built from scratch in **Godot 4.7** with G
 You can race three laps of a dirt track against a ghost of your best lap, or try the vehicle's handling in a test area. It plays on keyboard, gamepad or touchscreen. The vehicle doesn't use Godot's built-in `VehicleBody3D`: suspension, tire grip, drivetrain, differential and air control are written by hand on a plain `RigidBody3D`. Every force acting on it can be drawn on screen and tuned from the Inspector.
 
 <!-- TODO: replace with your demo video or a GIF -->
-**Demo video:** _coming soon_
+**Link to Playable Web Build:** https://portfolio.daybuilt.net/games.html#driving-game-demo
 
 ---
 
